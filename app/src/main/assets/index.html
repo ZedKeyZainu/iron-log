@@ -10,10 +10,10 @@
        For a static GitHub Pages icon, download icon-512.png from the DATA
        tab, place it beside index.html, and set href="./icon-512.png" below.
        ===================================================================== -->
-  <meta name="theme-color" content="#000000">
+  <meta id="meta-theme-color" name="theme-color" content="#0B0C0E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="IRON.LOG">
   <link id="favicon-link" rel="icon" type="image/png" href="">
   <link id="apple-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
@@ -21,19 +21,37 @@
 
   <style>
     :root {
-      --bg: #000000;
-      --surface: #111111;
-      --fg: #FFFFFF;
-      --muted: #A0A0A0;
-      --border: 1px solid #FFFFFF;
-      --border-dim: 1px solid #444444;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      /* Dynamic Theme Tokens (Updated live by Theme Studio) */
+      --bg: #0B0C0E;
+      --surface: #15171B;
+      --surface-2: #1E2127;
+      --fg: #F5F7FA;
+      --muted: #8E95A2;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+
+      --accent-1: #C8FF2E;
+      --accent-2: #38F9A5;
+      --accent-grad: linear-gradient(135deg, #C8FF2E 0%, #38F9A5 100%);
+      --accent-soft: rgba(200, 255, 46, 0.14);
+      --on-accent: #0B0C0E;
+
+      --danger: #FF4D5E;
+      --danger-soft: rgba(255, 77, 94, 0.16);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     * {
       box-sizing: border-box;
-      border-radius: 0 !important;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
@@ -42,65 +60,95 @@
     html, body {
       background-color: var(--bg);
       color: var(--fg);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.45;
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     button, input, textarea, select {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 13px;
       color: var(--fg);
-      background: var(--bg);
-      border: var(--border);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       outline: none;
     }
 
     button {
       cursor: pointer;
-      padding: 10px 12px;
+      padding: 11px 15px;
       min-height: 44px;
-      text-transform: uppercase;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      transition: background-color 0.08s linear, color 0.08s linear;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    button:active, button.btn-primary {
-      background: var(--fg);
-      color: var(--bg);
+    button:active {
+      transform: scale(0.98);
     }
 
-    button.btn-primary:active {
-      background: var(--bg);
-      color: var(--fg);
+    button.btn-primary {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    button.btn-pill {
+      border-radius: var(--radius-pill);
+    }
+
+    button.btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+    }
+
+    button.btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
     }
 
     button:disabled {
-      opacity: 0.35;
+      opacity: 0.4;
       cursor: not-allowed;
+      transform: none;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 14px;
       min-height: 44px;
-      background: var(--bg);
+      background: var(--surface-2);
+      color: var(--fg);
     }
 
     input:focus, textarea:focus, select:focus {
-      background: var(--surface);
-      outline: 2px solid var(--fg);
-      outline-offset: -2px;
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    input[type="color"] {
+      padding: 4px;
+      height: 46px;
+      cursor: pointer;
+      border-radius: var(--radius-md);
     }
 
     label {
       display: block;
       font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -109,27 +157,33 @@
       display: none !important;
     }
 
-    /* LAYOUT CONTAINERS */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 12px;
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
     }
 
-    .panel {
+    /* ================= LAYOUT SHELL ================= */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    .panel, .card {
       background: var(--surface);
-      border: var(--border);
-      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
     }
 
     .panel-title {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border-bottom: var(--border);
-      padding-bottom: 8px;
+      letter-spacing: 0.09em;
+      color: var(--muted);
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
@@ -138,42 +192,70 @@
       flex-wrap: wrap;
     }
 
-    /* AUTH SCREEN */
+    .section-heading {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= AUTH SCREEN ================= */
     #auth-view {
-      max-width: 440px;
-      margin: 40px auto;
-      padding: 12px;
-    }
-
-    .auth-header {
-      border: var(--border);
+      max-width: 430px;
+      margin: 34px auto;
       padding: 16px;
-      background: var(--surface);
-      margin-bottom: 14px;
     }
 
-    .auth-header h1 {
-      font-size: 20px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .auth-hero {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
     }
 
-    .auth-header p {
-      font-size: 11px;
-      color: var(--muted);
+    .auth-hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-hero p {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.85;
       margin-top: 4px;
-      text-transform: uppercase;
     }
 
-    .tab-row {
+    .segmented-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-bottom: 14px;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-2);
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
     }
 
-    .tab-row button.active {
-      background: var(--fg);
-      color: var(--bg);
+    .segmented-tabs button {
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      min-height: 38px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .segmented-tabs button.active {
+      background: var(--accent-grad);
+      color: var(--on-accent);
     }
 
     .form-group {
@@ -181,225 +263,581 @@
     }
 
     .alert-box {
-      border: var(--border);
-      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
       font-size: 12px;
+      font-weight: 600;
       margin-bottom: 12px;
-      text-transform: uppercase;
-      background: var(--bg);
+      background: var(--surface-2);
+      color: var(--fg);
     }
 
     .alert-box.inverted {
-      background: var(--fg);
-      color: var(--bg);
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border: none;
       font-weight: 700;
     }
 
-    /* HEADER BAR */
+    /* ================= TOP HEADER ================= */
     header.app-header {
-      border-bottom: var(--border);
-      background: var(--bg);
       position: sticky;
       top: 0;
       z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
 
-    .header-top {
-      max-width: 900px;
+    .header-inner {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
       gap: 8px;
-      border-bottom: var(--border-dim);
     }
 
-    .brand {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      display: inline-block;
     }
 
-    .header-stats {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: var(--border-dim);
+    .header-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
     }
 
-    .stat-cell {
-      padding: 8px 10px;
-      border-right: var(--border-dim);
-    }
-
-    .stat-cell:last-child {
-      border-right: none;
-    }
-
-    .stat-label {
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       font-size: 10px;
+      font-weight: 700;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
 
-    .stat-value {
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 2px;
+    .mini-pill strong {
+      color: var(--fg);
     }
 
-    /* NAVIGATION */
-    nav.app-nav {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    .mini-pill.accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-1);
     }
 
-    nav.app-nav button {
-      border: none;
-      border-right: var(--border-dim);
-      padding: 12px 4px;
-      font-size: 10px;
-      min-height: 44px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    nav.app-nav button:last-child {
-      border-right: none;
-    }
-
-    nav.app-nav button.active {
-      background: var(--fg);
-      color: var(--bg);
-    }
-
-    /* WORKOUT VIEW */
-    .routine-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-bottom: 12px;
-    }
-
-    .routine-switcher button {
+    .icon-btn {
+      min-height: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
       font-size: 11px;
-      padding: 10px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
-    .routine-switcher button.active {
-      background: var(--fg);
-      color: var(--bg);
+    /* ================= BOTTOM NAVIGATION ================= */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     }
 
-    .session-bar {
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: var(--border);
+      gap: 6px;
+    }
+
+    nav.bottom-nav button {
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-lg);
+      min-height: 50px;
+      padding: 6px 4px;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    nav.bottom-nav button svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    nav.bottom-nav button.active {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+    }
+
+    /* ================= BENTO HERO DASHBOARD (UNIFIED TRAIN TAB) ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bento-hero-card {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 168px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bento-hero-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    .bento-hero-ring-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .bento-hero-big {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .bento-hero-sub {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .bento-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .bento-tile {
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bento-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .bento-tile-val {
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--fg);
+    }
+
+    .bento-tile-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ================= COLLAPSIBLE STEPS + ROUTE MODULE ================= */
+    .steps-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .status-badge.inverted {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border-color: transparent;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .session-bar .stat-cell {
-      border-right: var(--border-dim);
-      padding: 8px;
+    .kpi-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
     }
 
-    .session-bar .stat-cell:last-child {
-      border-right: none;
+    .kpi-pill .stat-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kpi-pill .stat-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--fg);
+      margin-top: 3px;
+    }
+
+    .step-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-grid button {
+      font-size: 10px;
+      padding: 8px 6px;
+      min-height: 38px;
+      border-radius: var(--radius-md);
+    }
+
+    .toggle-grid button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    .map-canvas-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #070809;
+      margin-bottom: 10px;
+    }
+
+    #route-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 11;
+      max-height: 360px;
+      background: #070809;
+    }
+
+    .map-overlay-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ================= WORKOUT STUDIO & CIRCULAR TIMER ================= */
+    .routine-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .routine-pills button {
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 6px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .routine-pills button span.sub {
+      font-size: 9px;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+
+    .routine-pills button.active {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      border-color: transparent;
     }
 
     .session-actions {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 2.2fr 1fr;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    /* EXERCISE CARD */
-    .exercise-card {
-      border: var(--border);
+    /* Active Spotlight Ring Card (Inspired by Ref 1) */
+    .active-timer-spotlight {
       background: var(--surface);
+      border: 1px solid var(--accent-1);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
       margin-bottom: 14px;
-      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 12px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--surface-2);
+      stroke-width: 11;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#accentRingGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+
+    .ring-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ring-time {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .ring-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Exercise Card */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease;
     }
 
     .exercise-card.is-running {
-      outline: 2px solid var(--fg);
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card);
     }
 
     .exercise-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      border-bottom: var(--border-dim);
-      padding-bottom: 10px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
     .exercise-name {
       font-size: 15px;
-      font-weight: 700;
-      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--fg);
     }
 
-    .exercise-target {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-      text-transform: uppercase;
+    .muscle-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
     }
 
-    .status-badge {
-      border: var(--border);
-      padding: 4px 8px;
+    .muscle-tag {
       font-size: 10px;
       font-weight: 700;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .status-badge.inverted {
-      background: var(--fg);
-      color: var(--bg);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--muted);
     }
 
     .exercise-instructions {
-      font-family: var(--font-sans);
       font-size: 13px;
       line-height: 1.5;
-      color: #E5E5E5;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
       margin-bottom: 12px;
-      padding: 10px;
-      border-left: 2px solid var(--fg);
-      background: var(--bg);
     }
 
-    /* EXERCISE MEDIA */
-    .media-box {
-      margin-bottom: 12px;
-      border: var(--border-dim);
-      background: var(--bg);
-      padding: 10px;
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.75fr;
+      gap: 8px;
     }
 
+    .max-alert {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      font-weight: 800;
+      font-size: 11px;
+      text-align: center;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      animation: pulseWarn 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { opacity: 1; }
+      to { opacity: 0.55; }
+    }
+
+    /* Exercise Media */
     .media-preview-wrap {
       margin-bottom: 10px;
-      border: var(--border-dim);
-      background: #050505;
-      text-align: center;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
     }
 
     .media-preview-wrap img {
       display: block;
       max-width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       margin: 0 auto;
       object-fit: contain;
+    }
+
+    .media-box {
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 12px;
     }
 
     .media-controls-row {
@@ -421,20 +859,16 @@
       justify-content: center;
       min-height: 44px;
       padding: 10px 14px;
-      border: var(--border);
-      background: var(--bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--fg);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       margin: 0;
-    }
-
-    .file-upload-label:active {
-      background: var(--fg);
-      color: var(--bg);
     }
 
     .file-upload-label input[type="file"] {
@@ -445,63 +879,15 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 6px;
-      text-transform: uppercase;
     }
 
-    /* TIMER METRICS */
-    .timer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      border: var(--border);
-      background: var(--bg);
-      margin-bottom: 10px;
-    }
-
-    .timer-cell {
-      padding: 8px;
-      border-right: var(--border-dim);
-      text-align: center;
-    }
-
-    .timer-cell:last-child {
-      border-right: none;
-    }
-
-    .timer-display {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .max-alert {
-      background: var(--fg);
-      color: var(--bg);
-      padding: 10px;
-      font-weight: 700;
-      font-size: 12px;
-      text-align: center;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-      animation: brutalBlink 0.9s steps(2, start) infinite;
-    }
-
-    @keyframes brutalBlink {
-      0%, 100% { background: #FFFFFF; color: #000000; }
-      50% { background: #000000; color: #FFFFFF; outline: 1px solid #FFFFFF; }
-    }
-
-    .timer-controls {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 0.8fr;
-      gap: 8px;
-    }
-
-    /* STOP / REPS CONFIRMATION PANEL */
+    /* Stop / Reps Drawer */
     .stop-confirm-box {
       margin-top: 12px;
-      border: var(--border);
-      background: var(--bg);
-      padding: 12px;
+      border: 1px solid var(--accent-1);
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+      padding: 13px;
     }
 
     .reps-input-row {
@@ -513,19 +899,8 @@
 
     .reps-input-row button {
       padding: 8px 10px;
-      min-width: 44px;
-    }
-
-    .calc-preview {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: var(--border-dim);
-      margin-bottom: 10px;
+      min-width: 42px;
       background: var(--surface);
-    }
-
-    .calc-preview .stat-cell {
-      padding: 6px 8px;
     }
 
     .confirm-actions {
@@ -540,82 +915,69 @@
 
     .recorded-strip {
       margin-top: 10px;
-      padding: 8px 10px;
-      border: var(--border-dim);
-      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      color: var(--fg);
       font-size: 11px;
-      text-transform: uppercase;
+      font-weight: 700;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* STEP COUNTER & OFFLINE MAP */
-    .map-canvas-wrap {
-      border: var(--border);
-      background: var(--bg);
-      position: relative;
-      margin-bottom: 10px;
-    }
-
-    #route-canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      max-height: 460px;
-      background: #000000;
-    }
-
-    .map-overlay-bar {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 6px 8px;
-      border-top: var(--border-dim);
-      background: var(--bg);
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .step-controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
-    .toggle-grid {
+    /* ================= STATS, WEEKLY CHART & SKULPT CALENDAR ================= */
+    .weekly-chart-box {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .toggle-grid button {
-      font-size: 10px;
-      padding: 8px 6px;
-    }
-
-    .toggle-grid button.active {
-      background: var(--fg);
-      color: var(--bg);
-    }
-
-    .mini-route-canvas {
-      display: block;
-      width: 100%;
-      max-width: 260px;
+      grid-template-columns: repeat(7, 1fr);
+      align-items: end;
+      gap: 8px;
       height: 140px;
-      border: var(--border-dim);
-      background: #000000;
-      margin-top: 8px;
+      padding: 20px 6px 4px;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
     }
 
-    /* CALENDAR VIEW */
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .bar-best-tag {
+      font-size: 8px;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 28px;
+      min-height: 6px;
+      border-radius: 8px 8px 4px 4px;
+      background: var(--border-strong);
+      transition: height 0.3s ease;
+    }
+
+    .bar-fill.active {
+      background: var(--accent-grad);
+    }
+
+    .bar-day-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -626,9 +988,7 @@
 
     .cal-month-title {
       font-size: 15px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-weight: 800;
       text-align: center;
       flex: 1;
     }
@@ -636,110 +996,188 @@
     .cal-weekdays, .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 6px;
     }
 
     .cal-weekdays div {
       text-align: center;
       font-size: 10px;
+      font-weight: 700;
       color: var(--muted);
-      padding: 6px 0;
-      border-bottom: var(--border-dim);
-      margin-bottom: 4px;
+      padding-bottom: 6px;
     }
 
     .cal-day {
       aspect-ratio: 1 / 1;
-      min-height: 42px;
-      border: var(--border-dim);
-      background: var(--bg);
+      min-height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: var(--surface-2);
       color: var(--fg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       font-size: 12px;
       font-weight: 700;
-      padding: 2px;
-      position: relative;
+      padding: 0;
     }
 
     .cal-day.empty {
-      border: none;
       background: transparent;
       pointer-events: none;
     }
 
     .cal-day.has-log {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--accent-grad);
+      color: var(--on-accent);
+      font-weight: 900;
     }
 
     .cal-day.is-selected {
-      outline: 2px solid var(--fg);
-      outline-offset: 1px;
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-1);
     }
 
-    .cal-day.has-log.is-selected {
-      outline: 2px solid var(--fg);
-      outline-offset: 2px;
+    /* Card-based Day Log (Replaces Tables) */
+    .log-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
     }
 
-    .cal-dot {
-      width: 4px;
-      height: 4px;
-      background: currentColor;
-      margin-top: 3px;
+    .log-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    /* TABLES */
-    table.clinical-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
+    .log-ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       margin-top: 8px;
     }
 
-    table.clinical-table th,
-    table.clinical-table td {
-      border: var(--border-dim);
-      padding: 8px 6px;
-      text-align: left;
+    .log-ex-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    table.clinical-table th {
-      background: var(--bg);
-      font-size: 10px;
-      text-transform: uppercase;
+    .log-ex-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .log-ex-meta {
+      font-size: 11px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .table-scroll {
-      overflow-x: auto;
+    .log-ex-right {
+      text-align: right;
+      flex-shrink: 0;
     }
 
-    /* BIOMETRICS MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 200;
+    .mini-route-canvas {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: 140px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #070809;
+      margin-top: 10px;
+    }
+
+    /* ================= THEME STUDIO ================= */
+    .theme-preview-bar {
+      height: 54px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-grad);
+      color: var(--on-accent);
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 14px;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
     }
 
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 2px solid var(--fg);
-      padding: 18px;
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    /* ICON PREVIEW */
+    .preset-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 8px;
+      min-height: 44px;
+      justify-content: flex-start;
+      font-size: 11px;
+    }
+
+    .preset-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .color-slot {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .color-hex-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* ================= BIOMETRICS & DATA CARDS ================= */
+    .history-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     .icon-preview-row {
       display: flex;
       align-items: center;
@@ -750,52 +1188,80 @@
     #site-icon-preview {
       width: 64px;
       height: 64px;
-      border: var(--border);
-      background: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
       object-fit: cover;
       flex-shrink: 0;
     }
 
-    @media (max-width: 560px) {
-      .timer-grid {
-        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--accent-1);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 520px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
       }
-      .timer-display {
-        font-size: 18px;
+      .bento-stack {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
       }
-      .calc-preview,
-      .session-bar {
+      .kpi-strip {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .session-bar .stat-cell:nth-child(2),
-      .calc-preview .stat-cell:nth-child(2) {
-        border-right: none;
-      }
-      .session-bar .stat-cell:nth-child(1),
-      .session-bar .stat-cell:nth-child(2),
-      .calc-preview .stat-cell:nth-child(1),
-      .calc-preview .stat-cell:nth-child(2) {
-        border-bottom: var(--border-dim);
       }
       .toggle-grid {
         grid-template-columns: 1fr;
       }
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
+<!-- START PART 2 OF 3 -->
 <body>
+
+  <!-- Global SVG Gradient Definitions for Progress Rings -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="accentRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop id="grad-stop-1" offset="0%" stop-color="#C8FF2E" />
+        <stop id="grad-stop-2" offset="100%" stop-color="#38F9A5" />
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- ========================= AUTH VIEW ========================= -->
   <main id="auth-view" class="hidden">
-    <div class="auth-header">
+    <div class="auth-hero">
       <h1>IRON.LOG</h1>
-      <p>CLINICAL WORKOUT, STEP &amp; BIOMETRIC LEDGER // LOCAL STORAGE</p>
+      <p>OFFLINE WORKOUT, STEP &amp; BIOMETRIC TRACKER // LOCAL DEVICE STORAGE</p>
     </div>
 
-    <div class="panel">
-      <div class="tab-row">
+    <div class="card">
+      <div class="segmented-tabs">
         <button id="tab-login" type="button" class="active">SIGN IN</button>
-        <button id="tab-register" type="button">REGISTER</button>
+        <button id="tab-register" type="button">CREATE ACCOUNT</button>
       </div>
 
       <div id="auth-message" class="alert-box hidden"></div>
@@ -803,13 +1269,13 @@
       <form id="auth-form" autocomplete="off">
         <div class="form-group">
           <label for="auth-username">USERNAME</label>
-          <input id="auth-username" type="text" required minlength="2" maxlength="32" placeholder="ENTER USERNAME">
+          <input id="auth-username" type="text" required minlength="2" maxlength="32" placeholder="Enter username">
         </div>
         <div class="form-group">
           <label for="auth-password">PASSWORD</label>
-          <input id="auth-password" type="password" required minlength="4" maxlength="64" placeholder="ENTER PASSWORD">
+          <input id="auth-password" type="password" required minlength="4" maxlength="64" placeholder="Enter password">
         </div>
-        <button id="auth-submit-btn" type="submit" class="btn-primary" style="width:100%;">SIGN IN</button>
+        <button id="auth-submit-btn" type="submit" class="btn-primary btn-pill" style="width:100%;">SIGN IN</button>
       </form>
     </div>
   </main>
@@ -817,149 +1283,245 @@
   <!-- ========================= APP SHELL ========================= -->
   <div id="app-shell" class="hidden">
     <header class="app-header">
-      <div class="header-top">
-        <div class="brand">IRON.LOG // <span id="hdr-username">--</span></div>
-        <button id="btn-signout" type="button" style="min-height:36px; padding:6px 10px; font-size:11px;">SIGN OUT</button>
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-title">
+            <span class="brand-dot"></span>
+            <span>IRON.LOG</span>
+            <span style="color:var(--muted); font-weight:600; font-size:13px;" id="hdr-username">--</span>
+          </div>
+          <div class="header-meta-pills">
+            <span class="mini-pill">BMI <strong id="hdr-bmi" class="num">--</strong> <span id="hdr-bmi-cat">--</span></span>
+            <span class="mini-pill accent">ACTIVE DAYS <strong id="hdr-active-days" class="num" style="color:inherit;">0</strong></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-quick-theme" type="button" class="icon-btn">THEME</button>
+          <button id="btn-signout" type="button" class="icon-btn">OUT</button>
+        </div>
       </div>
-      <div class="header-stats">
-        <div class="stat-cell">
-          <div class="stat-label">BMI</div>
-          <div class="stat-value" id="hdr-bmi">--</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-label">CATEGORY</div>
-          <div class="stat-value" id="hdr-bmi-cat">--</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-label">ACTIVE DAYS</div>
-          <div class="stat-value" id="hdr-active-days">0</div>
-        </div>
-      </div>
-      <nav class="app-nav" aria-label="Main Navigation">
-        <button type="button" data-page="workout" class="active">WORKOUT</button>
-        <button type="button" data-page="steps">STEPS</button>
-        <button type="button" data-page="calendar">CALENDAR</button>
-        <button type="button" data-page="biometrics">BIOMETRICS</button>
-        <button type="button" data-page="data">DATA</button>
-      </nav>
     </header>
 
     <div class="container">
 
-      <!-- ==================== PAGE: WORKOUT ==================== -->
-      <section id="page-workout">
-        <div class="routine-switcher">
-          <button id="btn-routine-A" type="button" class="active">ROUTINE A // HIIT</button>
-          <button id="btn-routine-B" type="button">ROUTINE B // FLUSH</button>
-          <button id="btn-routine-C" type="button">ROUTINE C // FULL BODY</button>
+      <!-- ==================== PAGE 1: UNIFIED TRAIN (STEPS + WORKOUT) ==================== -->
+      <section id="page-train">
+
+        <!-- Bento Today Summary -->
+        <div class="bento-grid">
+          <div class="bento-hero-card">
+            <div class="bento-hero-label">TODAY BURN &amp; SESSION</div>
+            <div class="bento-hero-ring-row">
+              <div>
+                <div class="bento-hero-big num" id="hero-kcal-val">0</div>
+                <div class="bento-hero-sub">EST. KCAL TODAY</div>
+              </div>
+              <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+                <circle cx="34" cy="34" r="27" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="7"></circle>
+                <circle id="hero-kcal-ring" cx="34" cy="34" r="27" fill="none" stroke="currentColor" stroke-width="7"
+                        stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"
+                        transform="rotate(-90 34 34)"></circle>
+              </svg>
+            </div>
+            <div class="bento-hero-sub" id="hero-routine-sub">ROUTINE A // READY</div>
+          </div>
+
+          <div class="bento-stack">
+            <div class="bento-tile">
+              <div class="bento-tile-top">
+                <span>LIVE STEPS</span>
+                <span id="hero-step-pill" style="color:var(--accent-1);">OFF</span>
+              </div>
+              <div class="bento-tile-val num" id="hero-steps-val">0</div>
+              <div class="bento-tile-sub num" id="hero-dist-sub">0.00 KM</div>
+            </div>
+
+            <div class="bento-tile">
+              <div class="bento-tile-top">
+                <span>ACTIVE TIME</span>
+                <span id="sess-date" class="num">--</span>
+              </div>
+              <div class="bento-tile-val num" id="hero-time-val">0s</div>
+              <div class="bento-tile-sub num" id="hero-reps-sub">0 REPS LOGGED</div>
+            </div>
+          </div>
         </div>
 
-        <div class="session-bar">
-          <div class="stat-cell">
-            <div class="stat-label">DATE</div>
-            <div class="stat-value" id="sess-date">--</div>
+        <!-- Unified Step Counter & Offline Route Map (#page-steps preserved for APK bridge) -->
+        <div id="page-steps" class="card">
+          <div class="steps-drawer-head" id="steps-toggle-drawer">
+            <div>
+              <div style="font-size:14px; font-weight:800;">STEP COUNTER &amp; OFFLINE ROUTE</div>
+              <div style="font-size:11px; color:var(--muted);">TAP TO EXPAND / COLLAPSE GPS MAP &amp; CONTROLS</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="step-state-badge" class="status-badge">PAUSED</span>
+            </div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">ACTIVE TIME</div>
-            <div class="stat-value" id="sess-time">0s</div>
+
+          <div id="steps-drawer-body" style="margin-top:14px;">
+            <div class="kpi-strip">
+              <div class="kpi-pill">
+                <div class="stat-label">STEPS</div>
+                <div class="stat-value num" id="step-count-val">0</div>
+              </div>
+              <div class="kpi-pill">
+                <div class="stat-label">DISTANCE</div>
+                <div class="stat-value num" id="step-dist-val">0.00 KM</div>
+              </div>
+              <div class="kpi-pill">
+                <div class="stat-label">SPEED</div>
+                <div class="stat-value num" id="step-speed-val">OFF</div>
+              </div>
+              <div class="kpi-pill">
+                <div class="stat-label">WALK KCAL</div>
+                <div class="stat-value num" id="step-kcal-val">0.00</div>
+              </div>
+            </div>
+
+            <div id="step-status-box" class="alert-box">
+              READY. SWITCH OFF WHEN STILL OR DRIVING. GPS &amp; MOTION SENSORS RUN OFFLINE.
+            </div>
+
+            <div class="step-controls-grid">
+              <button id="btn-step-toggle" type="button" class="btn-primary btn-pill">START TRACKING</button>
+              <button id="btn-step-pause-drive" type="button" class="btn-pill">OFF: STILL / DRIVE</button>
+            </div>
+
+            <div class="toggle-grid">
+              <button id="btn-drive-guard" type="button" class="active">DRIVE GUARD (&gt;12 KM/H): ON</button>
+              <button id="btn-wake-lock" type="button">KEEP AWAKE: OFF</button>
+              <button id="btn-sensor-mode" type="button">SOURCE: HYBRID</button>
+            </div>
+
+            <div class="map-canvas-wrap">
+              <canvas id="route-canvas" width="520" height="360"></canvas>
+              <div class="map-overlay-bar">
+                <span id="map-coords-label">LAST FIX: NO GPS FIX YET</span>
+                <span id="map-cache-label">MAP SNAPSHOT: NOT SYNCED</span>
+              </div>
+            </div>
+
+            <div class="step-controls-grid">
+              <button id="btn-sync-map" type="button">SYNC MAP (ONLINE)</button>
+              <button id="btn-open-gmaps" type="button">OPEN GOOGLE MAPS</button>
+            </div>
+
+            <div class="step-controls-grid" style="margin-bottom:0;">
+              <button id="btn-save-walk" type="button" class="btn-primary">SAVE WALK TO LOG</button>
+              <button id="btn-clear-walk" type="button">CLEAR WALK</button>
+            </div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">TOTAL REPS</div>
-            <div class="stat-value" id="sess-reps">0</div>
+        </div>
+
+        <!-- Workout Routines Section -->
+        <div class="section-heading">
+          <span>WORKOUT ROUTINES</span>
+          <span style="font-size:11px; color:var(--muted); font-weight:700;" id="sess-kcal-mini">0.00 KCAL</span>
+        </div>
+
+        <div class="routine-pills">
+          <button id="btn-routine-A" type="button" class="active">
+            <span>ROUTINE A</span>
+            <span class="sub">HIIT CIRCUIT</span>
+          </button>
+          <button id="btn-routine-B" type="button">
+            <span>ROUTINE B</span>
+            <span class="sub">CARDIO FLUSH</span>
+          </button>
+          <button id="btn-routine-C" type="button">
+            <span>ROUTINE C</span>
+            <span class="sub">FULL BODY HIIT</span>
+          </button>
+        </div>
+
+        <!-- Active Circular Ring Spotlight (Appears when an exercise timer is running) -->
+        <div id="active-spotlight" class="active-timer-spotlight hidden">
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--accent-1); text-transform:uppercase;">ACTIVE SET</div>
+          <div id="spot-ex-name" style="font-size:20px; font-weight:900; margin-top:4px;">--</div>
+          <div id="spot-ex-meta" style="font-size:11px; color:var(--muted); margin-top:2px;">--</div>
+
+          <div class="ring-wrap">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+              <circle id="spot-ring-prog" class="ring-progress" cx="80" cy="80" r="68"
+                      stroke-dasharray="427.26" stroke-dashoffset="427.26"></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="spot-ring-time" class="ring-time">00:00</div>
+              <div id="spot-ring-sub" class="ring-sub">MIN 30S / MAX 60S</div>
+            </div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">EST. KCAL</div>
-            <div class="stat-value" id="sess-kcal">0.00</div>
+
+          <div id="spot-max-alert" class="max-alert hidden">
+            MAXIMUM SAFE DURATION EXCEEDED - STOP SET
+          </div>
+
+          <div class="step-controls-grid" style="margin-bottom:0;">
+            <button id="spot-btn-stop" type="button" class="btn-primary btn-pill">STOP &amp; LOG REPS</button>
+            <button id="spot-btn-skip" type="button" class="btn-pill">SKIP SET</button>
           </div>
         </div>
 
         <div class="session-actions">
-          <button id="btn-finish-session" type="button" class="btn-primary">END &amp; SAVE SESSION</button>
-          <button id="btn-reset-session" type="button">RESET</button>
+          <button id="btn-finish-session" type="button" class="btn-primary btn-pill">END &amp; SAVE WORKOUT</button>
+          <button id="btn-reset-session" type="button" class="btn-pill">RESET</button>
         </div>
 
         <div id="session-feedback" class="alert-box hidden"></div>
-        <div id="session-summary-panel" class="panel hidden"></div>
+        <div id="session-summary-panel" class="card hidden"></div>
         <div id="exercise-list"></div>
       </section>
 
-      <!-- ==================== PAGE: OFFLINE STEPS & GPS ROUTE ==================== -->
-      <section id="page-steps" class="hidden">
-        <div class="panel">
+      <!-- ==================== PAGE 2: STATS & CALENDAR ==================== -->
+      <section id="page-stats" class="hidden">
+
+        <!-- Weekly Stats Overview Card -->
+        <div class="card">
           <div class="panel-title">
-            <span>OFFLINE STEP COUNTER &amp; ROUTE TRACKER</span>
-            <span id="step-state-badge" class="status-badge">PAUSED / OFF</span>
+            <span>WEEKLY ACTIVITY STATS</span>
+            <span id="week-range-label" class="num">--</span>
           </div>
 
-          <div class="session-bar">
-            <div class="stat-cell">
-              <div class="stat-label">LIVE STEPS</div>
-              <div class="stat-value" id="step-count-val">0</div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(3, 1fr);">
+            <div class="kpi-pill">
+              <div class="stat-label">SESSIONS</div>
+              <div class="stat-value num" id="week-workouts-val">0</div>
             </div>
-            <div class="stat-cell">
-              <div class="stat-label">DISTANCE</div>
-              <div class="stat-value" id="step-dist-val">0.00 KM</div>
+            <div class="kpi-pill">
+              <div class="stat-label">ACTIVE TIME</div>
+              <div class="stat-value num" id="week-time-val">0m</div>
             </div>
-            <div class="stat-cell">
-              <div class="stat-label">SPEED / MODE</div>
-              <div class="stat-value" id="step-speed-val">0.0 KM/H</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-label">EST. KCAL</div>
-              <div class="stat-value" id="step-kcal-val">0.00</div>
+            <div class="kpi-pill">
+              <div class="stat-label">CALORIES</div>
+              <div class="stat-value num" id="week-kcal-val">0</div>
             </div>
           </div>
 
-          <div id="step-status-box" class="alert-box">
-            READY. SWITCH OFF WHEN STILL OR DRIVING. GPS &amp; ACCELEROMETER OPERATE OFFLINE WHILE SCREEN IS ACTIVE.
-          </div>
+          <div id="weekly-bar-chart" class="weekly-chart-box"></div>
 
-          <div class="step-controls-grid">
-            <button id="btn-step-toggle" type="button" class="btn-primary">START TRACKING</button>
-            <button id="btn-step-pause-drive" type="button">OFF: STILL / DRIVING</button>
-          </div>
-
-          <div class="toggle-grid">
-            <button id="btn-drive-guard" type="button" class="active">DRIVE GUARD (&gt;12 KM/H): ON</button>
-            <button id="btn-wake-lock" type="button">KEEP SCREEN AWAKE: OFF</button>
-            <button id="btn-sensor-mode" type="button">SOURCE: HYBRID (GPS+MOTION)</button>
-          </div>
-
-          <div class="map-canvas-wrap">
-            <canvas id="route-canvas" width="480" height="480"></canvas>
-            <div class="map-overlay-bar">
-              <span id="map-coords-label">LAST FIX: NO GPS FIX YET</span>
-              <span id="map-cache-label">MAP SNAPSHOT: NOT SYNCED</span>
+          <div class="step-controls-grid" style="margin-bottom:0;">
+            <div class="kpi-pill" style="text-align:left; padding:12px;">
+              <div class="stat-label">LONGEST STREAK</div>
+              <div class="stat-value num" id="stat-streak-val" style="font-size:18px; color:var(--accent-1);">0 Days</div>
             </div>
-          </div>
-
-          <div class="step-controls-grid">
-            <button id="btn-sync-map" type="button">SYNC MAP SNAPSHOT (ONLINE)</button>
-            <button id="btn-open-gmaps" type="button">OPEN LAST FIX IN GOOGLE MAPS</button>
-          </div>
-
-          <div class="step-controls-grid">
-            <button id="btn-save-walk" type="button" class="btn-primary">SAVE WALK TO DAY LOG</button>
-            <button id="btn-clear-walk" type="button">CLEAR CURRENT WALK</button>
-          </div>
-
-          <div style="font-size:10px; color:var(--muted); text-transform:uppercase; margin-top:6px;">
-            MAP TILES: OPENSTREETMAP (SYNC ONCE ONLINE TO CACHE MONOCHROME IMAGE FOR OFFLINE ROUTE OVERLAY). STRIDE CALIBRATED AUTOMATICALLY TO STORED HEIGHT.
+            <div class="kpi-pill" style="text-align:left; padding:12px;">
+              <div class="stat-label">HIGHEST DAY BURN</div>
+              <div class="stat-value num" id="stat-best-kcal-val" style="font-size:18px;">0 kcal</div>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- ==================== PAGE: CALENDAR ==================== -->
-      <section id="page-calendar" class="hidden">
-        <div class="panel">
+        <!-- Circular Calendar (Dec 2026 - Dec 2027) -->
+        <div class="card">
           <div class="panel-title">
-            <span>WORKOUT CALENDAR</span>
+            <span>CALENDAR</span>
             <span>DEC 2026 - DEC 2027</span>
           </div>
           <div class="cal-header">
-            <button id="cal-prev" type="button" style="min-width:74px;">PREV</button>
+            <button id="cal-prev" type="button" class="btn-pill" style="min-width:72px;">PREV</button>
             <div class="cal-month-title" id="cal-month-label">--</div>
-            <button id="cal-next" type="button" style="min-width:74px;">NEXT</button>
+            <button id="cal-next" type="button" class="btn-pill" style="min-width:72px;">NEXT</button>
           </div>
           <div class="cal-weekdays">
             <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
@@ -967,116 +1529,147 @@
           <div class="cal-grid" id="cal-grid"></div>
         </div>
 
-        <div class="panel" id="day-log-panel">
+        <!-- Card-Based Day Log -->
+        <div class="card">
           <div class="panel-title">
-            <span>DAY LOG PANEL</span>
-            <span id="day-log-date">--</span>
+            <span>DAY LOG DETAILS</span>
+            <span id="day-log-date" class="num">--</span>
           </div>
-          <div id="day-log-content">SELECT A DATE TO INSPECT LOGGED DATA.</div>
+          <div id="day-log-content">SELECT A DATE TO INSPECT LOGGED ACTIVITY.</div>
         </div>
       </section>
 
-      <!-- ==================== PAGE: BIOMETRICS ==================== -->
-      <section id="page-biometrics" class="hidden">
-        <div class="panel">
+      <!-- ==================== PAGE 3: PROFILE (THEME STUDIO + BIOMETRICS) ==================== -->
+      <section id="page-profile" class="hidden">
+
+        <!-- Custom 2-Tone / 3-Tone Gradient Theme Studio -->
+        <div class="card">
           <div class="panel-title">
-            <span>CURRENT BIOMETRIC PROFILE</span>
+            <span>THEME STUDIO</span>
+            <span>2-TONE OR 3-TONE GRADIENT</span>
+          </div>
+
+          <div class="theme-preview-bar" id="theme-preview-bar">
+            <span>LIVE THEME PREVIEW</span>
+            <span id="theme-preview-label">3-TONE GRADIENT</span>
+          </div>
+
+          <div class="segmented-tabs" style="margin-bottom:14px;">
+            <button id="theme-mode-2" type="button">2-TONE SOLID</button>
+            <button id="theme-mode-3" type="button" class="active">3-TONE GRADIENT</button>
+          </div>
+
+          <label>QUICK PRESETS</label>
+          <div id="preset-grid" class="preset-grid"></div>
+
+          <label>CUSTOM COLOR PICKERS</label>
+          <div class="color-picker-grid">
+            <div class="color-slot">
+              <label for="pick-bg" style="text-align:center;">BASE BG</label>
+              <input id="pick-bg" type="color" value="#0B0C0E">
+              <div id="hex-bg" class="color-hex-tag">#0B0C0E</div>
+            </div>
+            <div class="color-slot">
+              <label for="pick-acc1" style="text-align:center;">ACCENT 1</label>
+              <input id="pick-acc1" type="color" value="#C8FF2E">
+              <div id="hex-acc1" class="color-hex-tag">#C8FF2E</div>
+            </div>
+            <div class="color-slot" id="slot-acc2">
+              <label for="pick-acc2" style="text-align:center;">ACCENT 2 (GRAD)</label>
+              <input id="pick-acc2" type="color" value="#38F9A5">
+              <div id="hex-acc2" class="color-hex-tag">#38F9A5</div>
+            </div>
+          </div>
+
+          <button id="btn-reset-theme" type="button" style="width:100%;">RESET DEFAULT VOLT THEME</button>
+        </div>
+
+        <!-- Biometric Profile -->
+        <div class="card">
+          <div class="panel-title">
+            <span>BIOMETRIC PROFILE</span>
             <span id="bio-next-due">NEXT RE-ENTRY: --</span>
           </div>
-          <div class="session-bar" style="margin-bottom:14px;">
-            <div class="stat-cell">
+
+          <div class="kpi-strip">
+            <div class="kpi-pill">
               <div class="stat-label">HEIGHT</div>
-              <div class="stat-value" id="bio-height-val">--</div>
+              <div class="stat-value num" id="bio-height-val">--</div>
             </div>
-            <div class="stat-cell">
+            <div class="kpi-pill">
               <div class="stat-label">WEIGHT</div>
-              <div class="stat-value" id="bio-weight-val">--</div>
+              <div class="stat-value num" id="bio-weight-val">--</div>
             </div>
-            <div class="stat-cell">
+            <div class="kpi-pill">
               <div class="stat-label">BMI</div>
-              <div class="stat-value" id="bio-bmi-val">--</div>
+              <div class="stat-value num" id="bio-bmi-val">--</div>
             </div>
-            <div class="stat-cell">
+            <div class="kpi-pill">
               <div class="stat-label">STATUS</div>
-              <div class="stat-value" id="bio-cat-val">--</div>
+              <div class="stat-value" id="bio-cat-val" style="font-size:12px;">--</div>
             </div>
           </div>
 
           <div id="bio-update-msg" class="alert-box hidden"></div>
 
           <form id="bio-update-form">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div class="step-controls-grid" style="margin-bottom:12px;">
               <div>
                 <label for="bio-input-height">HEIGHT (CM)</label>
-                <input id="bio-input-height" type="number" step="0.1" min="80" max="260" required placeholder="E.G. 183">
+                <input id="bio-input-height" type="number" step="0.1" min="80" max="260" required placeholder="183">
               </div>
               <div>
                 <label for="bio-input-weight">WEIGHT (KG)</label>
-                <input id="bio-input-weight" type="number" step="0.1" min="25" max="350" required placeholder="E.G. 93">
+                <input id="bio-input-weight" type="number" step="0.1" min="25" max="350" required placeholder="93">
               </div>
             </div>
-            <button type="submit" class="btn-primary" style="width:100%;">RECORD NEW MEASUREMENT</button>
+            <button type="submit" class="btn-primary btn-pill" style="width:100%;">RECORD NEW MEASUREMENT</button>
           </form>
         </div>
 
-        <div class="panel">
-          <div class="panel-title"><span>BIOMETRIC HISTORY</span></div>
-          <div class="table-scroll">
-            <table class="clinical-table">
-              <thead>
-                <tr>
-                  <th>DATE</th>
-                  <th>HEIGHT (CM)</th>
-                  <th>WEIGHT (KG)</th>
-                  <th>BMI</th>
-                  <th>CATEGORY</th>
-                </tr>
-              </thead>
-              <tbody id="bio-history-body"></tbody>
-            </table>
-          </div>
+        <div class="card">
+          <div class="panel-title"><span>BIOMETRIC LOG HISTORY</span></div>
+          <div id="bio-history-list" class="history-card-list"></div>
         </div>
       </section>
 
-      <!-- ==================== PAGE: DATA & MEDIA ==================== -->
+      <!-- ==================== PAGE 4: DATA & MEDIA ==================== -->
       <section id="page-data" class="hidden">
 
-        <!-- SITE ICON MANAGER -->
-        <div class="panel">
+        <div class="card">
           <div class="panel-title"><span>SITE ICON / HOME SCREEN ICON</span></div>
           <div class="icon-preview-row">
             <img id="site-icon-preview" alt="Site Icon Preview">
             <div style="font-size:11px; color:var(--muted);">
-              USED FOR BROWSER TAB, BOOKMARKS, AND MOBILE ADD-TO-HOME-SCREEN. FOR PERMANENT GITHUB PAGES ICON, DOWNLOAD PNG AND SAVE AS "icon-512.png" IN YOUR REPO ROOT.
+              USED FOR BROWSER TAB, BOOKMARKS, AND HOME SCREEN SHORTCUTS. DOWNLOAD PNG AND PLACE NEXT TO INDEX.HTML FOR STATIC GITHUB PAGES HOSTING.
             </div>
           </div>
           <div class="media-controls-row">
-            <input id="site-icon-url-input" type="url" placeholder="PASTE DIRECT ICON IMAGE URL">
+            <input id="site-icon-url-input" type="url" placeholder="Paste direct icon image URL">
             <button id="btn-save-site-icon-url" type="button">SET URL</button>
           </div>
           <div class="media-btn-row">
             <label class="file-upload-label">
-              UPLOAD ICON FROM DEVICE
+              UPLOAD ICON
               <input id="site-icon-file-input" type="file" accept="image/*">
             </label>
-            <button id="btn-download-site-icon" type="button">DOWNLOAD ICON-512.PNG</button>
+            <button id="btn-download-site-icon" type="button">DOWNLOAD PNG</button>
             <button id="btn-reset-site-icon" type="button">RESET DEFAULT</button>
           </div>
           <div id="site-icon-status" class="media-status"></div>
         </div>
 
-        <!-- JSON BACKUP / RESTORE -->
-        <div class="panel">
+        <div class="card">
           <div class="panel-title"><span>JSON BACKUP &amp; RESTORE</span></div>
           <div id="json-status" class="alert-box hidden"></div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
-            <button id="btn-export-file" type="button" class="btn-primary">DOWNLOAD JSON FILE</button>
-            <button id="btn-export-copy" type="button">COPY JSON TEXT</button>
+          <div class="step-controls-grid">
+            <button id="btn-export-file" type="button" class="btn-primary btn-pill">DOWNLOAD JSON</button>
+            <button id="btn-export-copy" type="button" class="btn-pill">COPY JSON</button>
           </div>
 
           <div class="form-group">
-            <label>IMPORT FROM JSON FILE</label>
+            <label>IMPORT FROM FILE</label>
             <label class="file-upload-label" style="width:100%;">
               SELECT BACKUP .JSON FILE
               <input id="import-file-input" type="file" accept=".json,application/json,text/plain">
@@ -1085,49 +1678,68 @@
 
           <div class="form-group">
             <label for="import-json-text">OR PASTE JSON BACKUP TEXT</label>
-            <textarea id="import-json-text" rows="5" placeholder='PASTE EXPORTED JSON HERE'></textarea>
+            <textarea id="import-json-text" rows="4" placeholder="Paste exported JSON here"></textarea>
           </div>
           <button id="btn-import-text" type="button" style="width:100%;">IMPORT PASTED JSON</button>
         </div>
 
-        <!-- EXERCISE IMAGE SUMMARY -->
-        <div class="panel">
+        <div class="card">
           <div class="panel-title"><span>EXERCISE VISUAL MEDIA REGISTRY</span></div>
-          <div id="media-registry-list"></div>
+          <div id="media-registry-list" class="history-card-list"></div>
         </div>
 
-        <!-- SYSTEM MAINTENANCE -->
-        <div class="panel">
+        <div class="card">
           <div class="panel-title"><span>COUNTER &amp; CACHE CONTROLS</span></div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button id="btn-clear-active-days" type="button">RESET ACTIVE DAYS COUNTER</button>
-            <button id="btn-clear-map-cache" type="button">CLEAR CACHED MAP IMAGE</button>
+            <button id="btn-clear-active-days" type="button">RESET ACTIVE DAYS</button>
+            <button id="btn-clear-map-cache" type="button">CLEAR MAP CACHE</button>
           </div>
           <div id="maintenance-status" class="media-status"></div>
         </div>
-
       </section>
 
     </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" data-page="train" class="active">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>TRAIN</span>
+        </button>
+        <button type="button" data-page="stats">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span>STATS</span>
+        </button>
+        <button type="button" data-page="profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span>PROFILE</span>
+        </button>
+        <button type="button" data-page="data">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          <span>DATA</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <!-- ==================== 30-DAY BIOMETRICS GATE MODAL ==================== -->
   <div id="biometrics-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="panel-title"><span>BIOMETRIC ENTRY REQUIRED</span></div>
+      <div class="panel-title"><span>BIOMETRIC CALIBRATION REQUIRED</span></div>
       <div id="modal-bio-reason" class="alert-box">
-        INITIAL BIOMETRIC CALIBRATION REQUIRED TO COMPUTE BMI, STRIDE LENGTH, AND MET CALORIE EXPENDITURE.
+        ENTER HEIGHT AND WEIGHT TO COMPUTE BMI, STRIDE LENGTH, AND MET CALORIE EXPENDITURE.
       </div>
       <form id="modal-bio-form">
         <div class="form-group">
           <label for="modal-height">HEIGHT (CM)</label>
-          <input id="modal-height" type="number" step="0.1" min="80" max="260" required placeholder="E.G. 183">
+          <input id="modal-height" type="number" step="0.1" min="80" max="260" required placeholder="183">
         </div>
         <div class="form-group">
           <label for="modal-weight">WEIGHT (KG)</label>
-          <input id="modal-weight" type="number" step="0.1" min="25" max="350" required placeholder="E.G. 93">
+          <input id="modal-weight" type="number" step="0.1" min="25" max="350" required placeholder="93">
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;">CONFIRM &amp; CONTINUE</button>
+        <button type="submit" class="btn-primary btn-pill" style="width:100%;">CONFIRM &amp; CONTINUE</button>
       </form>
     </div>
   </div>
@@ -1136,7 +1748,7 @@
     "use strict";
 
     /* =====================================================================
-       1. SITE ICON CONFIGURATION (EDITABLE)
+       1. SITE ICON & THEME CONFIGURATION
        ===================================================================== */
     const SITE_ICON_CONFIG = {
       appName: "IRON.LOG",
@@ -1144,8 +1756,24 @@
       customIconUrl: ""
     };
 
+    const DEFAULT_THEME = {
+      mode: "3-tone", // "2-tone" | "3-tone"
+      bg: "#0B0C0E",
+      accent1: "#C8FF2E",
+      accent2: "#38F9A5"
+    };
+
+    const THEME_PRESETS = [
+      { id: "volt", name: "VOLT LIME", mode: "3-tone", bg: "#0B0C0E", accent1: "#C8FF2E", accent2: "#38F9A5" },
+      { id: "crimson", name: "CRIMSON LIGHT", mode: "3-tone", bg: "#F5F7FA", accent1: "#F4283D", accent2: "#FF6A5B" },
+      { id: "navy", name: "NAVY PULSE", mode: "3-tone", bg: "#F2F6FC", accent1: "#1E2B58", accent2: "#4A78FF" },
+      { id: "cyber", name: "CYBER CYAN", mode: "3-tone", bg: "#090C14", accent1: "#00E5FF", accent2: "#7C5CFF" },
+      { id: "solar", name: "SOLAR AMBER", mode: "3-tone", bg: "#100D0A", accent1: "#FF6B00", accent2: "#FFD000" },
+      { id: "mono", name: "MONO BRUTAL", mode: "2-tone", bg: "#000000", accent1: "#FFFFFF", accent2: "#FFFFFF" }
+    ];
+
     /* =====================================================================
-       2. WORKOUT DEFINITIONS (ROUTINES A, B, AND NEW NO-EQUIPMENT HIIT C)
+       2. WORKOUT DEFINITIONS (ROUTINES A, B, AND C)
        ===================================================================== */
     const ROUTINES = {
       A: {
@@ -1161,7 +1789,7 @@
             met: 5.0,
             baseRpm: 24,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Stand upright with feet hip-width apart. Step one foot backward and lower the rear knee toward the floor until both knees form roughly 90-degree angles. Keep the front shin vertical and torso upright. Drive through the front heel to return to the starting position. Alternate legs continuously."
           },
           {
@@ -1173,7 +1801,7 @@
             met: 4.5,
             baseRpm: 20,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Place hands slightly wider than shoulder-width apart on an elevated, stable surface (countertop, sturdy table, or wall). Maintain a rigid straight line from head to heels with core braced. Lower the chest slowly until it nears the edge of the surface, then press back up to full arm extension."
           },
           {
@@ -1185,7 +1813,7 @@
             met: 7.0,
             baseRpm: 30,
             repUnit: "SWINGS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Assume an athletic half-squat stance. Perform two rapid lateral shuffle steps to the left, execute a forceful overhead smash or forehand drive motion while clenching the fist tightly at the point of impact to engage forearm flexors, then shuffle right and repeat."
           },
           {
@@ -1197,7 +1825,7 @@
             met: 4.0,
             baseRpm: 30,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Stand tall with fingertips placed lightly behind the ears and elbows wide. Drive the right knee upward while rotating the torso to bring the left elbow toward the knee. Return to standing and immediately repeat on the opposite side without rounding the lumbar spine."
           }
         ]
@@ -1215,7 +1843,7 @@
             met: 4.0,
             baseRpm: 100,
             repUnit: "STEPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Stand upright and march continuously at a brisk cadence, lifting knees to hip height while swinging bent arms forcefully in opposition to elevate heart rate without high joint impact."
           },
           {
@@ -1227,7 +1855,7 @@
             met: 2.5,
             baseRpm: 24,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Stand with feet shoulder-width apart. Reach one arm overhead and bend laterally at the waist to the opposite side, keeping hips squared forward. Return to center, switch arms, and alternate with controlled horizontal torso twists."
           },
           {
@@ -1239,7 +1867,7 @@
             met: 3.5,
             baseRpm: 12,
             repUnit: "TWISTS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Press back flat against a wall and slide down until knees are bent between 45 and 60 degrees. Hold this static position while gripping a rolled bath towel with both hands and twisting forcefully in opposite directions, alternating twist direction every 5 seconds."
           }
         ]
@@ -1251,61 +1879,61 @@
           {
             id: "c_squat_thrusts",
             name: "Bodyweight Squat Thrusts",
-            target: "Quadriceps, Glutes, Core, Shoulders, Cardiovascular System",
+            target: "Quadriceps, Glutes, Core, Shoulders",
             minSec: 30,
             maxSec: 60,
             met: 8.0,
             baseRpm: 16,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Stand upright with feet shoulder-width apart. Hinge at the hips and drop into a deep squat to plant both palms flat on the floor. Drive both feet rapidly backward into a rigid high-plank position without sagging the lumbar spine. Immediately snap both feet forward outside the hands and stand upright to full hip extension."
           },
           {
             id: "c_mountain_climbers",
             name: "Mountain Climbers",
-            target: "Rectus Abdominis, Hip Flexors, Anterior Deltoids, Cardiovascular System",
+            target: "Rectus Abdominis, Hip Flexors, Deltoids",
             minSec: 30,
             maxSec: 60,
             met: 8.0,
             baseRpm: 50,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Assume a rigid high-plank position with hands stacked directly beneath the shoulders, core braced, and hips level with the torso. Drive the right knee rapidly toward the chest while keeping the left leg extended. Alternate legs explosively at a steady cadence without bouncing the hips upward."
           },
           {
             id: "c_plank_shoulder_taps",
             name: "High-Plank Shoulder Taps",
-            target: "Core Anti-Rotation, Pectorals, Anterior Deltoids, Triceps",
+            target: "Core Anti-Rotation, Pectorals, Triceps",
             minSec: 30,
             maxSec: 60,
             met: 5.0,
             baseRpm: 30,
             repUnit: "TAPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Hold a strict high-plank position with wrists under shoulders and feet set wider than hip-width for pelvic stability. Brace the abdomen and glutes, then lift the right hand to tap the left shoulder while keeping the hips completely parallel to the floor. Return the hand down and alternate sides smoothly without torso rotation."
           },
           {
             id: "c_skater_bounds",
             name: "Alternating Lateral Skater Bounds",
-            target: "Glutes, Quadriceps, Hip Abductors, Calves, Cardiovascular System",
+            target: "Glutes, Quadriceps, Hip Abductors, Calves",
             minSec: 30,
             maxSec: 60,
             met: 7.5,
             baseRpm: 36,
             repUnit: "BOUNDS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Begin in an athletic quarter-squat balanced on the right leg. Push off forcefully sideways to leap laterally onto the left foot, absorbing impact through a bent knee while sweeping the trailing right foot behind the left ankle without letting it drag. Immediately rebound laterally to the opposite side continuously."
           },
           {
             id: "c_prone_superman",
             name: "Prone Superman Back Extensions",
-            target: "Erector Spinae, Glutes, Hamstrings, Posterior Deltoids",
+            target: "Erector Spinae, Glutes, Hamstrings",
             minSec: 30,
             maxSec: 60,
             met: 3.8,
             baseRpm: 18,
             repUnit: "REPS",
-            imageUrl: "", // PASTE EXERCISE IMAGE URL HERE
+            imageUrl: "",
             instructions: "Lie face down on the floor with arms extended straight overhead and legs fully extended together. Keeping the neck neutral with gaze toward the floor, simultaneously lift the chest, arms, and thighs off the ground by squeezing the glutes and upper back. Hold briefly for 1 second at peak contraction, lower under control, and repeat."
           }
         ]
@@ -1325,24 +1953,24 @@
        ===================================================================== */
     let db = loadDB();
     let authMode = "login";
-    let activePage = "workout";
+    let activePage = "train";
     let activeRoutineId = "A";
+    let stepsDrawerOpen = true;
     let sessionState = {};
     let openMediaPanels = {};
     let activeTimerInterval = null;
     let runningExerciseId = null;
     let calYear = 2026;
-    let calMonth = 11; // Dec 2026
+    let calMonth = 11;
     let selectedCalDate = "2026-12-01";
     let pendingResetActiveDays = false;
 
-    // Step counter & GPS runtime state
     const SENSOR_MODES = ["HYBRID", "MOTION", "GPS"];
     let stepRuntime = {
       active: false,
       driveGuard: true,
       drivingPaused: false,
-      sensorModeIndex: 0, // 0=HYBRID, 1=MOTION, 2=GPS
+      sensorModeIndex: 0,
       watchId: null,
       wakeLockObj: null,
       wakeLockRequested: false,
@@ -1355,9 +1983,10 @@
 
     function createEmptyDB() {
       return {
-        version: 3,
+        version: 4,
         currentUser: null,
         siteIconData: "",
+        globalTheme: { ...DEFAULT_THEME },
         users: {}
       };
     }
@@ -1368,6 +1997,7 @@
         if (!raw) return createEmptyDB();
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object" || !parsed.users) return createEmptyDB();
+        if (!parsed.globalTheme) parsed.globalTheme = { ...DEFAULT_THEME };
         return parsed;
       } catch (e) {
         return createEmptyDB();
@@ -1379,10 +2009,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
         return { ok: true };
       } catch (e) {
-        return {
-          ok: false,
-          error: "STORAGE QUOTA EXCEEDED. CLEAR CACHED IMAGES OR EXPORT BACKUP."
-        };
+        return { ok: false, error: "STORAGE QUOTA EXCEEDED. CLEAR CACHED IMAGES OR EXPORT BACKUP." };
       }
     }
 
@@ -1390,15 +2017,9 @@
       if (!db.currentUser || !db.users[db.currentUser]) return null;
       const u = db.users[db.currentUser];
       if (!u.walkDraft) {
-        u.walkDraft = {
-          steps: 0,
-          distanceMeters: 0,
-          startedAt: null,
-          activeSec: 0,
-          points: [],
-          lastFix: null
-        };
+        u.walkDraft = { steps: 0, distanceMeters: 0, startedAt: null, activeSec: 0, points: [], lastFix: null };
       }
+      if (!u.theme) u.theme = { ...(db.globalTheme || DEFAULT_THEME) };
       return u;
     }
 
@@ -1434,31 +2055,154 @@
     }
 
     /* =====================================================================
-       4. SITE ICON GENERATOR & PWA MANIFEST INJECTOR
+       4. DYNAMIC 2-TONE / 3-TONE GRADIENT THEME ENGINE
        ===================================================================== */
-    function generateDefaultBrutalistIconDataUrl(size = 512) {
+    function hexToRgb(hex) {
+      const clean = String(hex || "#000000").replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+      const n = parseInt(full, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const c = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+      return `#${c(r)}${c(g)}${c(b)}`.toUpperCase();
+    }
+
+    function getLuminance(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    function mixHex(hexA, hexB, weightB) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      return rgbToHex(
+        a.r + (b.r - a.r) * weightB,
+        a.g + (b.g - a.g) * weightB,
+        a.b + (b.b - a.b) * weightB
+      );
+    }
+
+    function getActiveTheme() {
+      const user = getCurrentUser();
+      if (user && user.theme) return user.theme;
+      return db.globalTheme || DEFAULT_THEME;
+    }
+
+    function applyTheme(themeObj) {
+      const t = { ...DEFAULT_THEME, ...(themeObj || {}) };
+      const root = document.documentElement;
+      const bgLum = getLuminance(t.bg);
+      const isLightBg = bgLum > 0.56;
+
+      // Auto-derive readable surfaces & text from Base Background
+      const surface = isLightBg ? "#FFFFFF" : mixHex(t.bg, "#FFFFFF", 0.065);
+      const surface2 = isLightBg ? mixHex(t.bg, "#000000", 0.055) : mixHex(t.bg, "#FFFFFF", 0.12);
+      const fg = isLightBg ? "#11141B" : "#F5F7FA";
+      const muted = isLightBg ? "#636B7A" : "#8E95A2";
+      const border = isLightBg ? "rgba(17, 20, 27, 0.09)" : "rgba(255, 255, 255, 0.09)";
+      const borderStrong = isLightBg ? "rgba(17, 20, 27, 0.18)" : "rgba(255, 255, 255, 0.18)";
+
+      const effAcc2 = t.mode === "3-tone" ? t.accent2 : t.accent1;
+      const accentGrad = t.mode === "3-tone"
+        ? `linear-gradient(135deg, ${t.accent1} 0%, ${t.accent2} 100%)`
+        : t.accent1;
+
+      const avgAccLum = (getLuminance(t.accent1) + getLuminance(effAcc2)) / 2;
+      const onAccent = avgAccLum > 0.54 ? "#0B0C0E" : "#FFFFFF";
+      const accRgb = hexToRgb(t.accent1);
+      const accentSoft = `rgba(${accRgb.r}, ${accRgb.g}, ${accRgb.b}, ${isLightBg ? 0.14 : 0.16})`;
+
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--surface", surface);
+      root.style.setProperty("--surface-2", surface2);
+      root.style.setProperty("--fg", fg);
+      root.style.setProperty("--muted", muted);
+      root.style.setProperty("--border", border);
+      root.style.setProperty("--border-strong", borderStrong);
+      root.style.setProperty("--accent-1", t.accent1);
+      root.style.setProperty("--accent-2", effAcc2);
+      root.style.setProperty("--accent-grad", accentGrad);
+      root.style.setProperty("--accent-soft", accentSoft);
+      root.style.setProperty("--on-accent", onAccent);
+
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.setAttribute("content", t.bg);
+
+      const s1 = document.getElementById("grad-stop-1");
+      const s2 = document.getElementById("grad-stop-2");
+      if (s1) s1.setAttribute("stop-color", t.accent1);
+      if (s2) s2.setAttribute("stop-color", effAcc2);
+
+      // Update Theme Studio controls if present
+      const m2 = document.getElementById("theme-mode-2");
+      const m3 = document.getElementById("theme-mode-3");
+      const slot2 = document.getElementById("slot-acc2");
+      const prevLbl = document.getElementById("theme-preview-label");
+      if (m2 && m3) {
+        m2.classList.toggle("active", t.mode === "2-tone");
+        m3.classList.toggle("active", t.mode === "3-tone");
+      }
+      if (slot2) slot2.style.opacity = t.mode === "3-tone" ? "1" : "0.35";
+      if (prevLbl) prevLbl.textContent = t.mode === "3-tone" ? "3-TONE GRADIENT" : "2-TONE SOLID";
+
+      const pBg = document.getElementById("pick-bg");
+      const pA1 = document.getElementById("pick-acc1");
+      const pA2 = document.getElementById("pick-acc2");
+      if (pBg) pBg.value = t.bg;
+      if (pA1) pA1.value = t.accent1;
+      if (pA2) pA2.value = t.accent2;
+
+      const hBg = document.getElementById("hex-bg");
+      const hA1 = document.getElementById("hex-acc1");
+      const hA2 = document.getElementById("hex-acc2");
+      if (hBg) hBg.textContent = t.bg.toUpperCase();
+      if (hA1) hA1.textContent = t.accent1.toUpperCase();
+      if (hA2) hA2.textContent = t.accent2.toUpperCase();
+
+      if (typeof drawRouteCanvas === "function") drawRouteCanvas();
+      applySiteIcon();
+    }
+
+    function saveThemeUpdate(partial) {
+      const next = { ...getActiveTheme(), ...partial };
+      db.globalTheme = next;
+      const user = getCurrentUser();
+      if (user) user.theme = next;
+      saveDB();
+      applyTheme(next);
+    }
+
+    /* =====================================================================
+       5. SITE ICON, IMAGE COMPRESSION & CLINICAL METRICS
+       ===================================================================== */
+    function generateDefaultIconDataUrl(size = 512) {
+      const t = getActiveTheme();
       const canvas = document.createElement("canvas");
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#000000";
+      ctx.fillStyle = t.bg;
       ctx.fillRect(0, 0, size, size);
 
-      const pad = Math.round(size * 0.07);
-      const lineW = Math.max(4, Math.round(size * 0.035));
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = lineW;
-      ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, t.accent1);
+      grad.addColorStop(1, t.mode === "3-tone" ? t.accent2 : t.accent1);
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(pad, pad, size - pad * 2, Math.round(size * 0.14));
+      const pad = Math.round(size * 0.10);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = Math.round(size * 0.05);
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - pad, 0, Math.PI * 2);
+      ctx.stroke();
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = `900 ${Math.round(size * 0.36)}px monospace`;
+      ctx.fillStyle = grad;
+      ctx.font = `900 ${Math.round(size * 0.34)}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("IL", size / 2, size * 0.60);
+      ctx.fillText("IL", size / 2, size / 2 + size * 0.02);
 
       return canvas.toDataURL("image/png");
     }
@@ -1468,7 +2212,7 @@
       if (SITE_ICON_CONFIG.customIconUrl && SITE_ICON_CONFIG.customIconUrl.trim()) {
         return SITE_ICON_CONFIG.customIconUrl.trim();
       }
-      return generateDefaultBrutalistIconDataUrl(512);
+      return generateDefaultIconDataUrl(512);
     }
 
     function applySiteIcon() {
@@ -1483,13 +2227,14 @@
       if (preview) preview.src = iconHref;
 
       try {
+        const t = getActiveTheme();
         const manifest = {
           name: SITE_ICON_CONFIG.appName,
           short_name: SITE_ICON_CONFIG.shortName,
           start_url: ".",
           display: "standalone",
-          background_color: "#000000",
-          theme_color: "#000000",
+          background_color: t.bg,
+          theme_color: t.bg,
           icons: [
             { src: iconHref, sizes: "192x192", type: "image/png" },
             { src: iconHref, sizes: "512x512", type: "image/png" }
@@ -1505,9 +2250,6 @@
       } catch (e) {}
     }
 
-    /* =====================================================================
-       5. IMAGE PROCESSING & URL SANITIZATION
-       ===================================================================== */
     function sanitizeImageUrl(rawInput) {
       const trimmed = (rawInput || "").trim();
       if (!trimmed) return "";
@@ -1524,31 +2266,20 @@
 
     function compressImageFile(file, maxDimension = 480, quality = 0.72) {
       return new Promise((resolve, reject) => {
-        if (!file) {
-          reject("NO FILE SELECTED.");
-          return;
-        }
+        if (!file) { reject("NO FILE SELECTED."); return; }
         const reader = new FileReader();
-        reader.onerror = () => reject("FAILED TO READ FILE FROM DEVICE.");
+        reader.onerror = () => reject("FAILED TO READ FILE.");
         reader.onload = (ev) => {
           const img = new Image();
-          img.onerror = () => reject("UNSUPPORTED OR CORRUPTED IMAGE FORMAT.");
+          img.onerror = () => reject("UNSUPPORTED IMAGE FORMAT.");
           img.onload = () => {
             try {
               let w = img.naturalWidth || img.width;
               let h = img.naturalHeight || img.height;
-              if (!w || !h) {
-                reject("INVALID IMAGE DIMENSIONS.");
-                return;
-              }
+              if (!w || !h) { reject("INVALID DIMENSIONS."); return; }
               if (w > maxDimension || h > maxDimension) {
-                if (w >= h) {
-                  h = Math.round((h * maxDimension) / w);
-                  w = maxDimension;
-                } else {
-                  w = Math.round((w * maxDimension) / h);
-                  h = maxDimension;
-                }
+                if (w >= h) { h = Math.round((h * maxDimension) / w); w = maxDimension; }
+                else { w = Math.round((w * maxDimension) / h); h = maxDimension; }
               }
               const canvas = document.createElement("canvas");
               canvas.width = w;
@@ -1559,7 +2290,7 @@
               ctx.drawImage(img, 0, 0, w, h);
               resolve(canvas.toDataURL("image/jpeg", quality));
             } catch (err) {
-              reject("CANVAS COMPRESSION FAILED.");
+              reject("COMPRESSION FAILED.");
             }
           };
           img.src = ev.target.result;
@@ -1570,15 +2301,10 @@
 
     function getExerciseImageSrc(ex) {
       const user = getCurrentUser();
-      if (user && user.exerciseImages && user.exerciseImages[ex.id]) {
-        return user.exerciseImages[ex.id];
-      }
+      if (user && user.exerciseImages && user.exerciseImages[ex.id]) return user.exerciseImages[ex.id];
       return ex.imageUrl || "";
     }
 
-    /* =====================================================================
-       6. CLINICAL CALCULATIONS (BMI, MET, REPS EFFORT, STRIDE)
-       ===================================================================== */
     function computeBMI(heightCm, weightKg) {
       const hMeters = heightCm / 100;
       if (!hMeters || !weightKg) return { bmi: 0, category: "UNSET" };
@@ -1600,7 +2326,6 @@
       const weightKg = user && user.biometrics ? Number(user.biometrics.weightKg) : 70;
       const strideM = getStrideMeters(user);
       const effectiveKm = Math.max(distanceMeters / 1000, (steps * strideM) / 1000);
-      // Standard walking energy cost ~ 0.72 kcal * weight_kg * km
       return Number((effectiveKm * weightKg * 0.72).toFixed(2));
     }
 
@@ -1619,13 +2344,12 @@
         effortFactor = Math.max(0.75, Math.min(1.40, rawFactor));
       }
 
-      const kcal = baseKcal * effortFactor;
       return {
         durationSec: safeSec,
         reps: safeReps,
         cadenceRpm: Number(cadenceRpm.toFixed(1)),
         effortFactor: Number(effortFactor.toFixed(2)),
-        kcal: Number(kcal.toFixed(2))
+        kcal: Number((baseKcal * effortFactor).toFixed(2))
       };
     }
 
@@ -1637,11 +2361,29 @@
       return `${m}m ${String(r).padStart(2, "0")}s`;
     }
 
+    function formatClockMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+    // START PART 3 OF 3
+
     /* =====================================================================
-       7. AUTHENTICATION & 30-DAY BIOMETRIC GATE
+       6. AUTHENTICATION & 30-DAY BIOMETRIC GATE
        ===================================================================== */
     function renderAuthScreen() {
+      stopRunningTimerOnly();
       stopStepTracking("SIGNED OUT.");
+      applyTheme(db.globalTheme || DEFAULT_THEME);
       document.getElementById("auth-view").classList.remove("hidden");
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("biometrics-modal").classList.add("hidden");
@@ -1681,6 +2423,7 @@
         db.users[key] = {
           username: rawUser,
           passwordHash: hashPassword(rawPass),
+          theme: { ...(db.globalTheme || DEFAULT_THEME) },
           biometrics: null,
           biometricsHistory: [],
           activeDaysList: [],
@@ -1783,19 +2526,20 @@
 
     function enterApp() {
       stopRunningTimerOnly();
-      stopStepTracking("PAUSED / OFF");
+      stopStepTracking("READY. SWITCH OFF WHEN STILL OR DRIVING.");
       document.getElementById("auth-view").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
+      applyTheme(getActiveTheme());
       clampCalendarToRange();
       loadCachedMapImageObject();
       initSessionState(activeRoutineId);
       updateHeader();
       checkBiometricsGate();
-      switchPage("workout");
+      switchPage("train");
     }
 
     /* =====================================================================
-       8. WORKOUT TIMER ENGINE & REPS COMPLETION LOGIC
+       7. WORKOUT TIMER ENGINE, SPOTLIGHT RING & REPS COMPLETION
        ===================================================================== */
     function initSessionState(routineId) {
       stopRunningTimerOnly();
@@ -1819,6 +2563,7 @@
       document.getElementById("btn-routine-C").classList.toggle("active", routineId === "C");
       document.getElementById("session-summary-panel").classList.add("hidden");
       hideSessionFeedback();
+      updateSpotlightRing();
       renderWorkoutExercises();
       updateSessionBar();
     }
@@ -1847,6 +2592,7 @@
         }
       }
       runningExerciseId = null;
+      updateSpotlightRing();
     }
 
     function startExerciseTimer(exId) {
@@ -1872,6 +2618,7 @@
       if (!activeTimerInterval) {
         activeTimerInterval = setInterval(tickActiveTimer, 250);
       }
+      updateSpotlightRing();
       renderWorkoutExercises();
       updateSessionBar();
     }
@@ -1892,6 +2639,7 @@
       }
       st.durationSec = Math.floor(st.accumulatedMs / 1000);
       st.status = "AWAITING_STOP";
+      updateSpotlightRing();
       renderWorkoutExercises();
       updateSessionBar();
     }
@@ -1932,8 +2680,39 @@
       st.effortFactor = 1.0;
       st.kcal = 0;
       st.status = "SKIPPED";
+      updateSpotlightRing();
       renderWorkoutExercises();
       updateSessionBar();
+    }
+
+    function updateSpotlightRing() {
+      const box = document.getElementById("active-spotlight");
+      if (!box) return;
+      if (!runningExerciseId || !sessionState[runningExerciseId]) {
+        box.classList.add("hidden");
+        return;
+      }
+      const ex = ROUTINES[activeRoutineId].exercises.find((x) => x.id === runningExerciseId);
+      if (!ex) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const sec = getLiveSeconds(runningExerciseId);
+      const circ = 427.26;
+      const pct = Math.min(1, sec / Math.max(1, ex.maxSec));
+
+      document.getElementById("spot-ex-name").textContent = ex.name.toUpperCase();
+      document.getElementById("spot-ex-meta").textContent = `${ex.target.toUpperCase()} // MET ${ex.met.toFixed(1)}`;
+      document.getElementById("spot-ring-time").textContent = formatClockMMSS(sec);
+      document.getElementById("spot-ring-sub").textContent = `MIN ${ex.minSec}S / MAX ${ex.maxSec}S`;
+
+      const prog = document.getElementById("spot-ring-prog");
+      if (prog) prog.setAttribute("stroke-dashoffset", String((circ * (1 - pct)).toFixed(2)));
+
+      const maxAlert = document.getElementById("spot-max-alert");
+      if (maxAlert) maxAlert.classList.toggle("hidden", sec <= ex.maxSec);
     }
 
     function tickActiveTimer() {
@@ -1944,12 +2723,12 @@
       const sec = getLiveSeconds(exId);
 
       const disp = document.getElementById(`timer-val-${exId}`);
-      if (disp) disp.textContent = `${sec}s`;
+      if (disp) disp.textContent = formatClockMMSS(sec);
 
       const alertEl = document.getElementById(`max-alert-${exId}`);
-      if (alertEl) {
-        alertEl.classList.toggle("hidden", sec <= ex.maxSec);
-      }
+      if (alertEl) alertEl.classList.toggle("hidden", sec <= ex.maxSec);
+
+      updateSpotlightRing();
       updateSessionBar();
     }
 
@@ -1966,7 +2745,7 @@
       const cadEl = document.getElementById(`prev-cad-${exId}`);
       const effEl = document.getElementById(`prev-eff-${exId}`);
       const kcalEl = document.getElementById(`prev-kcal-${exId}`);
-      if (cadEl) cadEl.textContent = m.reps > 0 ? `${m.cadenceRpm}/MIN` : "N/A";
+      if (cadEl) cadEl.textContent = m.reps > 0 ? `${m.cadenceRpm}/M` : "N/A";
       if (effEl) effEl.textContent = `${m.effortFactor.toFixed(2)}x`;
       if (kcalEl) kcalEl.textContent = `${m.kcal.toFixed(2)}`;
     }
@@ -1979,28 +2758,56 @@
       updateStopPreview(exId);
     }
 
+    function getTodaySavedKcal(user) {
+      if (!user || !user.logs) return 0;
+      const list = user.logs[getLocalDateKey()];
+      if (!Array.isArray(list)) return 0;
+      return list.reduce((sum, s) => sum + (Number(s.totalKcal) || 0), 0);
+    }
+
     function updateSessionBar() {
       const routine = ROUTINES[activeRoutineId];
-      let totalSec = 0;
-      let totalReps = 0;
-      let totalKcal = 0;
+      const user = getCurrentUser();
+      let sessSec = 0;
+      let sessReps = 0;
+      let sessKcal = 0;
+      let doneCount = 0;
 
       routine.exercises.forEach((ex) => {
         const st = sessionState[ex.id];
         if (!st) return;
         if (st.status === "RUNNING") {
-          totalSec += getLiveSeconds(ex.id);
+          sessSec += getLiveSeconds(ex.id);
         } else if (st.status === "COMPLETED" || st.status === "PARTIAL") {
-          totalSec += st.durationSec;
-          totalReps += st.reps;
-          totalKcal += st.kcal;
+          sessSec += st.durationSec;
+          sessReps += st.reps;
+          sessKcal += st.kcal;
+          doneCount++;
         }
       });
 
-      document.getElementById("sess-date").textContent = getLocalDateKey();
-      document.getElementById("sess-time").textContent = formatSeconds(totalSec);
-      document.getElementById("sess-reps").textContent = String(totalReps);
-      document.getElementById("sess-kcal").textContent = totalKcal.toFixed(2);
+      const walkKcal = user ? computeWalkCalories(user.walkDraft.steps, user.walkDraft.distanceMeters, user) : 0;
+      const savedTodayKcal = getTodaySavedKcal(user);
+      const totalTodayKcal = savedTodayKcal + sessKcal + walkKcal;
+
+      // Update Bento Hero Card
+      const heroKcal = document.getElementById("hero-kcal-val");
+      const heroRing = document.getElementById("hero-kcal-ring");
+      const heroSub = document.getElementById("hero-routine-sub");
+      if (heroKcal) heroKcal.textContent = Math.round(totalTodayKcal).toLocaleString();
+      if (heroRing) {
+        const circ = 169.65;
+        const pct = Math.min(1, totalTodayKcal / 400);
+        heroRing.setAttribute("stroke-dashoffset", String((circ * (1 - pct)).toFixed(2)));
+      }
+      if (heroSub) {
+        heroSub.textContent = `ROUTINE ${routine.id} // ${doneCount}/${routine.exercises.length} SETS DONE`;
+      }
+
+      document.getElementById("sess-date").textContent = getLocalDateKey().slice(5);
+      document.getElementById("hero-time-val").textContent = formatSeconds(sessSec);
+      document.getElementById("hero-reps-sub").textContent = `${sessReps} REPS LOGGED`;
+      document.getElementById("sess-kcal-mini").textContent = `SESSION: ${sessKcal.toFixed(2)} KCAL`;
     }
 
     function renderWorkoutExercises() {
@@ -2017,11 +2824,11 @@
         const imgSrc = getExerciseImageSrc(ex);
         const isMediaOpen = Boolean(openMediaPanels[ex.id]);
         const isOverMax = liveSec > ex.maxSec && (st.status === "RUNNING" || st.status === "AWAITING_STOP");
-
-        const card = document.createElement("article");
-        card.className = "exercise-card" + (st.status === "RUNNING" ? " is-running" : "");
-
         const badgeInverted = st.status === "RUNNING" || st.status === "COMPLETED";
+
+        const muscleTagsHtml = ex.target.split(",").map((m) =>
+          `<span class="muscle-tag">${escapeAttr(m.trim())}</span>`
+        ).join("");
 
         let stopPanelHtml = "";
         if (st.status === "AWAITING_STOP") {
@@ -2031,14 +2838,14 @@
             <div class="stop-confirm-box">
               ${underMin ? `
                 <div class="alert-box inverted">
-                  MINIMUM THRESHOLD NOT MET (${st.durationSec}s / MIN ${ex.minSec}s). RESUME OR LOG AS PARTIAL / SKIPPED.
+                  MINIMUM THRESHOLD NOT MET (${st.durationSec}s / MIN ${ex.minSec}s). RESUME OR LOG PARTIAL / SKIPPED.
                 </div>
               ` : `
                 <div class="alert-box">
-                  MINIMUM THRESHOLD MET (${st.durationSec}s). ENTER ${ex.repUnit} COMPLETED TO CALCULATE CADENCE &amp; EFFORT-ADJUSTED KCAL.
+                  THRESHOLD MET (${st.durationSec}s). ENTER ${ex.repUnit} COMPLETED FOR EFFORT-ADJUSTED KCAL.
                 </div>
               `}
-              <label for="reps-input-${ex.id}">${ex.repUnit} COMPLETED (OPTIONAL - LEAVE 0 FOR TIME-ONLY MET)</label>
+              <label for="reps-input-${ex.id}">${ex.repUnit} COMPLETED (OPTIONAL - 0 FOR TIME-ONLY MET)</label>
               <div class="reps-input-row">
                 <input id="reps-input-${ex.id}" type="number" inputmode="numeric" min="0" max="9999" value="${st.reps || 0}" data-reps-input="${ex.id}">
                 <button type="button" data-reps-delta="-1" data-ex="${ex.id}">-1</button>
@@ -2046,32 +2853,32 @@
                 <button type="button" data-reps-delta="5" data-ex="${ex.id}">+5</button>
                 <button type="button" data-reps-delta="10" data-ex="${ex.id}">+10</button>
               </div>
-              <div class="calc-preview">
-                <div class="stat-cell">
+              <div class="kpi-strip">
+                <div class="kpi-pill">
                   <div class="stat-label">TIME</div>
-                  <div class="stat-value">${st.durationSec}s</div>
+                  <div class="stat-value num">${st.durationSec}s</div>
                 </div>
-                <div class="stat-cell">
+                <div class="kpi-pill">
                   <div class="stat-label">CADENCE</div>
-                  <div class="stat-value" id="prev-cad-${ex.id}">${initPreview.reps > 0 ? initPreview.cadenceRpm + "/MIN" : "N/A"}</div>
+                  <div class="stat-value num" id="prev-cad-${ex.id}">${initPreview.reps > 0 ? initPreview.cadenceRpm + "/M" : "N/A"}</div>
                 </div>
-                <div class="stat-cell">
+                <div class="kpi-pill">
                   <div class="stat-label">EFFORT</div>
-                  <div class="stat-value" id="prev-eff-${ex.id}">${initPreview.effortFactor.toFixed(2)}x</div>
+                  <div class="stat-value num" id="prev-eff-${ex.id}">${initPreview.effortFactor.toFixed(2)}x</div>
                 </div>
-                <div class="stat-cell">
+                <div class="kpi-pill">
                   <div class="stat-label">EST. KCAL</div>
-                  <div class="stat-value" id="prev-kcal-${ex.id}">${initPreview.kcal.toFixed(2)}</div>
+                  <div class="stat-value num" id="prev-kcal-${ex.id}">${initPreview.kcal.toFixed(2)}</div>
                 </div>
               </div>
               <div class="confirm-actions">
                 ${underMin ? `
-                  <button type="button" class="btn-primary" data-action="resume" data-ex="${ex.id}">RESUME TIMER</button>
-                  <button type="button" data-action="confirm-partial" data-ex="${ex.id}">LOG AS PARTIAL</button>
-                  <button type="button" data-action="skip" data-ex="${ex.id}">MARK SKIPPED</button>
+                  <button type="button" class="btn-primary btn-pill" data-action="resume" data-ex="${ex.id}">RESUME</button>
+                  <button type="button" class="btn-pill" data-action="confirm-partial" data-ex="${ex.id}">LOG PARTIAL</button>
+                  <button type="button" class="btn-pill" data-action="skip" data-ex="${ex.id}">SKIP</button>
                 ` : `
-                  <button type="button" class="btn-primary" data-action="confirm-complete" data-ex="${ex.id}">CONFIRM &amp; LOG SET</button>
-                  <button type="button" data-action="resume" data-ex="${ex.id}">RESUME TIMER</button>
+                  <button type="button" class="btn-primary btn-pill" data-action="confirm-complete" data-ex="${ex.id}">CONFIRM &amp; LOG</button>
+                  <button type="button" class="btn-pill" data-action="resume" data-ex="${ex.id}">RESUME</button>
                 `}
               </div>
             </div>
@@ -2081,33 +2888,35 @@
         let recordedHtml = "";
         if (st.status === "COMPLETED" || st.status === "PARTIAL") {
           recordedHtml = `
-            <div class="recorded-strip">
-              <span>STATUS: ${st.status}</span>
-              <span>TIME: ${st.durationSec}s</span>
-              <span>${ex.repUnit}: ${st.reps > 0 ? st.reps + " (" + st.cadenceRpm + "/MIN)" : "0 (TIME ONLY)"}</span>
-              <span>EFFORT: ${st.effortFactor.toFixed(2)}x</span>
-              <span>KCAL: ${st.kcal.toFixed(2)}</span>
+            <div class="recorded-strip num">
+              <span>${st.status}</span>
+              <span>${st.durationSec}s</span>
+              <span>${st.reps > 0 ? st.reps + " " + ex.repUnit + " (" + st.cadenceRpm + "/M)" : "TIME ONLY"}</span>
+              <span>${st.kcal.toFixed(2)} KCAL</span>
             </div>
           `;
         } else if (st.status === "SKIPPED") {
           recordedHtml = `
-            <div class="recorded-strip">
-              <span>STATUS: SKIPPED</span>
-              <span>TIME: 0s</span>
-              <span>KCAL: 0.00</span>
+            <div class="recorded-strip num" style="background:var(--surface-2); color:var(--muted);">
+              <span>SKIPPED</span>
+              <span>0s</span>
+              <span>0.00 KCAL</span>
             </div>
           `;
         }
+
+        const card = document.createElement("article");
+        card.className = "exercise-card" + (st.status === "RUNNING" ? " is-running" : "");
 
         card.innerHTML = `
           <div class="exercise-head">
             <div>
               <div class="exercise-name">${idx + 1}. ${ex.name}</div>
-              <div class="exercise-target">TARGET: ${ex.target}</div>
+              <div class="muscle-tags">${muscleTagsHtml}</div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button type="button" data-action="toggle-media" data-ex="${ex.id}" style="min-height:32px; padding:4px 8px; font-size:10px;">
-                ${imgSrc ? "IMAGE [SET]" : "IMAGE [+]"}
+            <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+              <button type="button" data-action="toggle-media" data-ex="${ex.id}" class="icon-btn">
+                ${imgSrc ? "IMG" : "+ IMG"}
               </button>
               <span class="status-badge ${badgeInverted ? "inverted" : ""}">${st.status}</span>
             </div>
@@ -2121,41 +2930,41 @@
           ` : ""}
 
           <div class="media-box ${isMediaOpen ? "" : "hidden"}" id="media-panel-${ex.id}">
-            <label for="img-url-${ex.id}">VISUAL REFERENCE URL (DIRECT LINK OR GOOGLE IMGRES URL)</label>
+            <label for="img-url-${ex.id}">VISUAL REFERENCE URL OR DEVICE PHOTO</label>
             <div class="media-controls-row">
-              <input id="img-url-${ex.id}" type="url" value="${imgSrc.startsWith("data:") ? "" : escapeAttr(imgSrc)}" placeholder="HTTPS://... IMAGE URL">
-              <button type="button" data-action="save-img-url" data-ex="${ex.id}">SAVE URL</button>
+              <input id="img-url-${ex.id}" type="url" value="${imgSrc.startsWith("data:") ? "" : escapeAttr(imgSrc)}" placeholder="https://... image URL">
+              <button type="button" data-action="save-img-url" data-ex="${ex.id}">SET URL</button>
             </div>
             <div class="media-btn-row">
               <label class="file-upload-label">
-                UPLOAD IMAGE FROM DEVICE
+                UPLOAD FROM DEVICE
                 <input type="file" accept="image/*" data-file-ex="${ex.id}">
               </label>
-              ${imgSrc ? `<button type="button" data-action="clear-img" data-ex="${ex.id}">CLEAR IMAGE</button>` : ""}
+              ${imgSrc ? `<button type="button" data-action="clear-img" data-ex="${ex.id}">CLEAR</button>` : ""}
             </div>
             <div class="media-status" id="img-status-${ex.id}">
-              ${imgSrc ? (imgSrc.startsWith("data:") ? "STORED LOCALLY (COMPRESSED DEVICE IMAGE)." : "LOADED FROM EXTERNAL URL.") : "NO IMAGE ASSIGNED. UPLOAD FROM PHONE OR PASTE IMAGE URL."}
+              ${imgSrc ? (imgSrc.startsWith("data:") ? "STORED LOCALLY (COMPRESSED)." : "LOADED FROM EXTERNAL URL.") : "NO IMAGE ASSIGNED."}
             </div>
           </div>
 
           <div class="exercise-instructions">${ex.instructions}</div>
 
-          <div class="timer-grid">
-            <div class="timer-cell">
-              <div class="stat-label">STOPWATCH</div>
-              <div class="timer-display" id="timer-val-${ex.id}">${liveSec}s</div>
+          <div class="kpi-strip">
+            <div class="kpi-pill">
+              <div class="stat-label">TIMER</div>
+              <div class="stat-value num" id="timer-val-${ex.id}" style="color:var(--accent-1);">${formatClockMMSS(liveSec)}</div>
             </div>
-            <div class="timer-cell">
+            <div class="kpi-pill">
               <div class="stat-label">MIN</div>
-              <div class="stat-value">${ex.minSec}s</div>
+              <div class="stat-value num">${ex.minSec}s</div>
             </div>
-            <div class="timer-cell">
+            <div class="kpi-pill">
               <div class="stat-label">MAX</div>
-              <div class="stat-value">${ex.maxSec}s</div>
+              <div class="stat-value num">${ex.maxSec}s</div>
             </div>
-            <div class="timer-cell">
+            <div class="kpi-pill">
               <div class="stat-label">MET</div>
-              <div class="stat-value">${ex.met.toFixed(1)}</div>
+              <div class="stat-value num">${ex.met.toFixed(1)}</div>
             </div>
           </div>
 
@@ -2164,13 +2973,13 @@
           </div>
 
           <div class="timer-controls">
-            <button type="button" class="${st.status === "RUNNING" ? "" : "btn-primary"}" data-action="start" data-ex="${ex.id}" ${st.status === "RUNNING" ? "disabled" : ""}>
+            <button type="button" class="${st.status === "RUNNING" ? "" : "btn-primary"} btn-pill" data-action="start" data-ex="${ex.id}" ${st.status === "RUNNING" ? "disabled" : ""}>
               ${st.accumulatedMs > 0 && st.status === "PENDING" ? "RESUME" : "START"}
             </button>
-            <button type="button" data-action="stop" data-ex="${ex.id}" ${st.status === "AWAITING_STOP" ? "disabled" : ""}>
-              STOP / COMPLETE
+            <button type="button" class="btn-pill" data-action="stop" data-ex="${ex.id}" ${st.status === "AWAITING_STOP" ? "disabled" : ""}>
+              STOP / LOG
             </button>
-            <button type="button" data-action="skip" data-ex="${ex.id}">
+            <button type="button" class="btn-pill" data-action="skip" data-ex="${ex.id}">
               SKIP
             </button>
           </div>
@@ -2185,9 +2994,7 @@
 
     window.__onExImgLoad = function(exId) {
       const stEl = document.getElementById(`img-status-${exId}`);
-      if (stEl && stEl.textContent.includes("FAILED")) {
-        stEl.textContent = "IMAGE LOADED SUCCESSFULLY.";
-      }
+      if (stEl && stEl.textContent.includes("FAILED")) stEl.textContent = "IMAGE LOADED.";
     };
 
     window.__onExImgErr = function(exId) {
@@ -2197,18 +3004,8 @@
       const panel = document.getElementById(`media-panel-${exId}`);
       if (panel) panel.classList.remove("hidden");
       const stEl = document.getElementById(`img-status-${exId}`);
-      if (stEl) {
-        stEl.textContent = "IMAGE LOAD FAILED (HOST BLOCKED OR INVALID LINK). USE 'UPLOAD IMAGE FROM DEVICE' INSTEAD.";
-      }
+      if (stEl) stEl.textContent = "IMAGE LOAD FAILED (HOST BLOCKED OR INVALID LINK). UPLOAD FROM DEVICE INSTEAD.";
     };
-
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
 
     function showSessionFeedback(msg, inverted = false) {
       const el = document.getElementById("session-feedback");
@@ -2226,10 +3023,7 @@
     function finishAndSaveSession() {
       const user = getCurrentUser();
       if (!user) return;
-      if (!user.biometrics) {
-        checkBiometricsGate();
-        return;
-      }
+      if (!user.biometrics) { checkBiometricsGate(); return; }
 
       if (runningExerciseId) {
         showSessionFeedback("STOP ACTIVE TIMER BEFORE ENDING SESSION.", true);
@@ -2281,7 +3075,7 @@
       });
 
       if (completedCount === 0 && partialCount === 0) {
-        showSessionFeedback("NO EXERCISES RECORDED. COMPLETE AT LEAST ONE EXERCISE TO SAVE SESSION.", true);
+        showSessionFeedback("COMPLETE AT LEAST ONE EXERCISE TO SAVE SESSION.", true);
         return;
       }
 
@@ -2308,18 +3102,14 @@
       user.logs[dateKey].push(sessionRecord);
 
       if (!Array.isArray(user.activeDaysList)) user.activeDaysList = [];
-      if (!user.activeDaysList.includes(dateKey)) {
-        user.activeDaysList.push(dateKey);
-      }
+      if (!user.activeDaysList.includes(dateKey)) user.activeDaysList.push(dateKey);
 
       const res = saveDB();
-      if (!res.ok) {
-        showSessionFeedback(res.error, true);
-        return;
-      }
+      if (!res.ok) { showSessionFeedback(res.error, true); return; }
 
       updateHeader();
-      showSessionFeedback(`SESSION SAVED TO LOG (${dateKey}). ACTIVE DAYS: ${user.activeDaysList.length}.`, true);
+      updateSessionBar();
+      showSessionFeedback(`WORKOUT SAVED (${dateKey}). ACTIVE DAYS: ${user.activeDaysList.length}.`, true);
       renderSessionSummary(sessionRecord);
     }
 
@@ -2328,56 +3118,43 @@
       panel.classList.remove("hidden");
       panel.innerHTML = `
         <div class="panel-title">
-          <span>DAILY SESSION SUMMARY</span>
-          <span>${rec.routineId} // ${getLocalDateKey()}</span>
+          <span>SESSION SUMMARY</span>
+          <span class="num">${rec.routineId} // ${getLocalDateKey()}</span>
         </div>
-        <div class="session-bar" style="margin-bottom:10px;">
-          <div class="stat-cell">
+        <div class="kpi-strip">
+          <div class="kpi-pill">
             <div class="stat-label">ACTIVE TIME</div>
-            <div class="stat-value">${formatSeconds(rec.totalActiveSec)}</div>
+            <div class="stat-value num">${formatSeconds(rec.totalActiveSec)}</div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">DONE / PART / SKIP</div>
-            <div class="stat-value">${rec.completedCount} / ${rec.partialCount} / ${rec.skippedCount}</div>
+          <div class="kpi-pill">
+            <div class="stat-label">DONE / SKIP</div>
+            <div class="stat-value num">${rec.completedCount + rec.partialCount} / ${rec.skippedCount}</div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">TOTAL REPS</div>
-            <div class="stat-value">${rec.totalReps}</div>
+          <div class="kpi-pill">
+            <div class="stat-label">REPS</div>
+            <div class="stat-value num">${rec.totalReps}</div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-label">EST. BURN</div>
-            <div class="stat-value">${rec.totalKcal.toFixed(2)} KCAL</div>
+          <div class="kpi-pill">
+            <div class="stat-label">KCAL</div>
+            <div class="stat-value num" style="color:var(--accent-1);">${rec.totalKcal.toFixed(2)}</div>
           </div>
         </div>
-        <div class="table-scroll">
-          <table class="clinical-table">
-            <thead>
-              <tr>
-                <th>EXERCISE</th>
-                <th>STATUS</th>
-                <th>TIME</th>
-                <th>REPS</th>
-                <th>KCAL</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rec.exercises.map((e) => `
-                <tr>
-                  <td>${e.name}</td>
-                  <td>${e.status}</td>
-                  <td>${e.durationSec}s</td>
-                  <td>${e.reps > 0 ? e.reps + " (" + e.cadenceRpm + "/M)" : "-"}</td>
-                  <td>${e.kcal.toFixed(2)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="log-ex-list">
+          ${rec.exercises.map((e) => `
+            <div class="log-ex-row">
+              <div>
+                <div class="log-ex-name">${e.name}</div>
+                <div class="log-ex-meta num">${e.status} // ${e.durationSec}s ${e.reps > 0 ? "// " + e.reps + " (" + e.cadenceRpm + "/M)" : ""}</div>
+              </div>
+              <div class="log-ex-right num" style="font-weight:800;">${e.kcal.toFixed(2)} kcal</div>
+            </div>
+          `).join("")}
         </div>
       `;
     }
 
     /* =====================================================================
-       9. OFFLINE LIVE STEP COUNTER, GPS ROUTE & OSM SNAPSHOT CACHE ENGINE
+       8. OFFLINE LIVE STEP COUNTER, GPS ROUTE & OSM SNAPSHOT CACHE
        ===================================================================== */
     function haversineMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
@@ -2423,9 +3200,7 @@
       if (!stepRuntime.wakeLockRequested || !("wakeLock" in navigator)) return;
       try {
         stepRuntime.wakeLockObj = await navigator.wakeLock.request("screen");
-        stepRuntime.wakeLockObj.addEventListener("release", () => {
-          stepRuntime.wakeLockObj = null;
-        });
+        stepRuntime.wakeLockObj.addEventListener("release", () => { stepRuntime.wakeLockObj = null; });
       } catch (e) {}
     }
 
@@ -2452,14 +3227,12 @@
         stepRuntime.gravityEma = 0.90 * stepRuntime.gravityEma + 0.10 * mag;
         const delta = mag - stepRuntime.gravityEma;
         const now = Date.now();
-        // Peak threshold tuned for walking footsteps with 320ms refractory period
         if (delta > 1.35 && now - stepRuntime.lastStepTs > 320) {
           stepRuntime.lastStepTs = now;
           stepRuntime.lastMotionStepTs = now;
           const user = getCurrentUser();
           if (!user) return;
           user.walkDraft.steps += 1;
-          // If indoor / motion-only, estimate distance by stride
           if (mode === "MOTION" || !user.walkDraft.lastFix) {
             user.walkDraft.distanceMeters += getStrideMeters(user);
           }
@@ -2477,22 +3250,12 @@
 
       user.walkDraft.lastFix = { lat, lon, accuracy: Math.round(accuracy || 0), ts };
 
-      if (!stepRuntime.active) {
-        saveDB();
-        renderStepUI();
-        return;
-      }
-
+      if (!stepRuntime.active) { saveDB(); renderStepUI(); return; }
       const mode = SENSOR_MODES[stepRuntime.sensorModeIndex];
-      if (mode === "MOTION") {
-        saveDB();
-        renderStepUI();
-        return;
-      }
+      if (mode === "MOTION") { saveDB(); renderStepUI(); return; }
 
-      // Filter severe GPS noise (> 50m radius)
       if (accuracy && accuracy > 50) {
-        setStepStatus(`GPS SIGNAL WEAK (${Math.round(accuracy)}M ACCURACY). WAITING FOR CLEAR FIX...`, false);
+        setStepStatus(`GPS WEAK (${Math.round(accuracy)}M). WAITING FOR CLEAR FIX...`, false);
         renderStepUI();
         return;
       }
@@ -2504,46 +3267,31 @@
       if (prev) {
         const distM = haversineMeters(prev.lat, prev.lon, lat, lon);
         const dtSec = Math.max(0.5, (ts - prev.ts) / 1000);
-        if (!computedSpeedMs && distM > 1) {
-          computedSpeedMs = distM / dtSec;
-        }
+        if (!computedSpeedMs && distM > 1) computedSpeedMs = distM / dtSec;
         const speedKmh = computedSpeedMs * 3.6;
         stepRuntime.currentSpeedKmh = Number(speedKmh.toFixed(1));
 
-        // Auto-Drive Guard (> 12 km/h pauses walking/step recording)
         if (stepRuntime.driveGuard && speedKmh > 12.0) {
           stepRuntime.drivingPaused = true;
-          setStepStatus(`DRIVING SPEED DETECTED (${speedKmh.toFixed(1)} KM/H). STEP & ROUTE RECORDING AUTO-PAUSED.`, true);
+          setStepStatus(`DRIVING DETECTED (${speedKmh.toFixed(1)} KM/H). STEP & ROUTE AUTO-PAUSED.`, true);
           renderStepUI();
           return;
         } else if (stepRuntime.drivingPaused && speedKmh < 9.0) {
           stepRuntime.drivingPaused = false;
-          setStepStatus("WALKING SPEED RESUMED. TRACKING ACTIVE.", false);
+          setStepStatus("WALKING SPEED RESUMED. TRACKING LIVE.", false);
         }
 
-        // Stillness drift filter: ignore tiny < 3.5m GPS bounce
-        if (distM < 3.5) {
-          renderStepUI();
-          return;
-        }
-
-        // Reject impossible teleport spikes (> 80m in 1s)
-        if (distM / dtSec > 40) {
-          return;
-        }
+        if (distM < 3.5 || distM / dtSec > 40) { renderStepUI(); return; }
 
         user.walkDraft.distanceMeters += distM;
         pts.push({ lat, lon, ts });
         if (pts.length > 600) {
-          // Lightly thin oldest points to preserve localStorage budget
           user.walkDraft.points = pts.filter((_, i) => i % 2 === 0 || i === pts.length - 1);
         }
 
-        // If GPS-only or motion sensor hasn't fired recently, estimate steps from GPS segment
         const motionQuiet = Date.now() - stepRuntime.lastMotionStepTs > 4000;
         if (mode === "GPS" || motionQuiet) {
-          const estSteps = Math.round(distM / getStrideMeters(user));
-          user.walkDraft.steps += Math.max(1, estSteps);
+          user.walkDraft.steps += Math.max(1, Math.round(distM / getStrideMeters(user)));
         }
       } else {
         pts.push({ lat, lon, ts });
@@ -2554,24 +3302,16 @@
     }
 
     function handleGeoError(err) {
-      setStepStatus(`GPS WARNING: ${err.message.toUpperCase()}. MOTION STEP COUNTER STILL AVAILABLE.`, false);
+      setStepStatus(`GPS WARNING: ${err.message.toUpperCase()}. MOTION COUNTER STILL ACTIVE.`, false);
     }
 
     async function startStepTracking() {
       const user = getCurrentUser();
       if (!user) return;
-      if (!user.walkDraft.startedAt) {
-        user.walkDraft.startedAt = Date.now();
-      }
+      if (!user.walkDraft.startedAt) user.walkDraft.startedAt = Date.now();
 
-      // iOS 13+ requires explicit permission on user gesture for DeviceMotion
       if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
-        try {
-          const perm = await DeviceMotionEvent.requestPermission();
-          if (perm !== "granted") {
-            setStepStatus("MOTION SENSOR PERMISSION DENIED. USING GPS FALLBACK.", false);
-          }
-        } catch (e) {}
+        try { await DeviceMotionEvent.requestPermission(); } catch (e) {}
       }
 
       stepRuntime.active = true;
@@ -2581,9 +3321,7 @@
       window.addEventListener("devicemotion", handleDeviceMotion);
 
       if ("geolocation" in navigator && SENSOR_MODES[stepRuntime.sensorModeIndex] !== "MOTION") {
-        if (stepRuntime.watchId !== null) {
-          navigator.geolocation.clearWatch(stepRuntime.watchId);
-        }
+        if (stepRuntime.watchId !== null) navigator.geolocation.clearWatch(stepRuntime.watchId);
         stepRuntime.watchId = navigator.geolocation.watchPosition(handleGeoPosition, handleGeoError, {
           enableHighAccuracy: true,
           maximumAge: 2000,
@@ -2592,7 +3330,7 @@
       }
 
       await requestWakeLockIfEnabled();
-      setStepStatus("TRACKING ACTIVE (OFFLINE CAPABLE). WALK TO RECORD STEPS & ROUTE.", false);
+      setStepStatus("TRACKING LIVE (OFFLINE CAPABLE). WALK TO RECORD STEPS & ROUTE.", false);
       renderStepUI();
     }
 
@@ -2613,18 +3351,16 @@
     async function syncOfflineMapSnapshot() {
       const user = getCurrentUser();
       if (!user) return;
-
       if (!navigator.onLine) {
-        setStepStatus("DEVICE IS OFFLINE. CONNECT TO INTERNET ONCE TO SYNC MAP SNAPSHOT.", true);
+        setStepStatus("OFFLINE. CONNECT ONCE TO DOWNLOAD MAP SNAPSHOT.", true);
         return;
       }
 
-      setStepStatus("ACQUIRING GPS FIX TO SYNC OFFLINE MAP SNAPSHOT...", false);
+      setStepStatus("ACQUIRING GPS FIX TO SYNC OFFLINE MAP...", false);
 
       let centerLat = null;
       let centerLon = null;
 
-      // Try fresh GPS fix first, fallback to last known fix
       if ("geolocation" in navigator) {
         try {
           const pos = await new Promise((resolve, reject) => {
@@ -2654,43 +3390,36 @@
       }
 
       if (centerLat === null || centerLon === null) {
-        setStepStatus("NO GPS FIX AVAILABLE. ENABLE LOCATION PERMISSION AND RETRY.", true);
+        setStepStatus("NO GPS FIX AVAILABLE. ENABLE LOCATION PERMISSION.", true);
         return;
       }
 
-      // Choose zoom 16 (ideal ~700m x 700m neighborhood/walking block for 3x3 tiles)
       const zoom = 16;
       const centerTile = latLonToTileFloat(centerLat, centerLon, zoom);
-      const cx = Math.floor(centerTile.x);
-      const cy = Math.floor(centerTile.y);
-      const startTileX = cx - 1;
-      const startTileY = cy - 1;
+      const startTileX = Math.floor(centerTile.x) - 1;
+      const startTileY = Math.floor(centerTile.y) - 1;
 
-      setStepStatus("DOWNLOADING 3x3 OPENSTREETMAP TILES & CONVERTING TO OFFLINE MONOCHROME...", false);
+      setStepStatus("DOWNLOADING 3x3 OPENSTREETMAP TILES...", false);
 
       const tileCanvas = document.createElement("canvas");
       tileCanvas.width = 480;
       tileCanvas.height = 480;
       const ctx = tileCanvas.getContext("2d");
-      ctx.fillStyle = "#000000";
+      ctx.fillStyle = "#070809";
       ctx.fillRect(0, 0, 480, 480);
 
-      const cellPx = 160; // 3 * 160 = 480px
+      const cellPx = 160;
       const loadTile = (dx, dy) => new Promise((resolve) => {
-        const tx = startTileX + dx;
-        const ty = startTileY + dy;
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => resolve({ ok: true, img, dx, dy });
         img.onerror = () => resolve({ ok: false, dx, dy });
-        img.src = `https://tile.openstreetmap.org/${zoom}/${tx}/${ty}.png`;
+        img.src = `https://tile.openstreetmap.org/${zoom}/${startTileX + dx}/${startTileY + dy}.png`;
       });
 
       const jobs = [];
       for (let dy = 0; dy < 3; dy++) {
-        for (let dx = 0; dx < 3; dx++) {
-          jobs.push(loadTile(dx, dy));
-        }
+        for (let dx = 0; dx < 3; dx++) jobs.push(loadTile(dx, dy));
       }
 
       const results = await Promise.all(jobs);
@@ -2703,27 +3432,23 @@
       });
 
       if (loadedCount === 0) {
-        setStepStatus("MAP TILE FETCH FAILED. CHECK INTERNET CONNECTION AND TRY AGAIN.", true);
+        setStepStatus("TILE FETCH FAILED. CHECK INTERNET CONNECTION.", true);
         return;
       }
 
       try {
-        // Convert OSM tile composite to brutalist dark high-contrast monochrome
         const imgData = ctx.getImageData(0, 0, 480, 480);
         const d = imgData.data;
         for (let i = 0; i < d.length; i += 4) {
           const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          // Invert bright OSM map into dark streets/features, keep subdued so white route pops
-          let v = 255 - lum;
-          v = Math.max(0, Math.min(255, (v - 20) * 1.15));
-          v = Math.round(v * 0.55); // dim background so pure #FFFFFF route stands out sharply
+          let v = Math.max(0, Math.min(255, (255 - lum - 20) * 1.15));
+          v = Math.round(v * 0.52);
           d[i] = v;
           d[i + 1] = v;
           d[i + 2] = v;
         }
         ctx.putImageData(imgData, 0, 0);
 
-        const dataUrl = tileCanvas.toDataURL("image/jpeg", 0.68);
         user.cachedMap = {
           zoom,
           startTileX,
@@ -2732,18 +3457,15 @@
           centerLat,
           centerLon,
           syncedAt: new Date().toISOString(),
-          dataUrl
+          dataUrl: tileCanvas.toDataURL("image/jpeg", 0.68)
         };
         const res = saveDB();
-        if (!res.ok) {
-          setStepStatus(res.error, true);
-          return;
-        }
+        if (!res.ok) { setStepStatus(res.error, true); return; }
         loadCachedMapImageObject();
-        setStepStatus(`OFFLINE MAP SNAPSHOT CACHED (${loadedCount}/9 TILES). SAFE TO GO OFFLINE.`, true);
+        setStepStatus(`OFFLINE MAP CACHED (${loadedCount}/9 TILES). SAFE TO GO OFFLINE.`, true);
         renderStepUI();
       } catch (err) {
-        setStepStatus("BROWSER BLOCKED CANVAS EXPORT (CORS). ROUTE VECTOR GRID WILL STILL WORK OFFLINE.", false);
+        setStepStatus("CORS BLOCKED TILE EXPORT. VECTOR RADAR REMAINS ACTIVE OFFLINE.", false);
       }
     }
 
@@ -2754,8 +3476,9 @@
       const W = canvas.width;
       const H = canvas.height;
       const user = getCurrentUser();
+      const theme = getActiveTheme();
 
-      ctx.fillStyle = "#000000";
+      ctx.fillStyle = "#08090C";
       ctx.fillRect(0, 0, W, H);
 
       if (!user) return;
@@ -2764,8 +3487,6 @@
       const pts = Array.isArray(draft.points) ? draft.points : [];
 
       let usingCachedMap = false;
-
-      // Determine whether cached map covers our current fix or route
       if (cmap && stepRuntime.cachedMapImgEl) {
         const refPt = pts.length > 0 ? pts[pts.length - 1] : draft.lastFix;
         if (!refPt) {
@@ -2783,15 +3504,19 @@
         }
       }
 
+      // Square-preserving cover projection for 480x480 cached OSM map onto 520x360 canvas
+      const mapSize = Math.max(W, H);
+      const mapOx = (W - mapSize) / 2;
+      const mapOy = (H - mapSize) / 2;
+
       const project = (lat, lon) => {
         if (usingCachedMap && cmap) {
           const tf = latLonToTileFloat(lat, lon, cmap.zoom);
           return {
-            x: ((tf.x - cmap.startTileX) / cmap.gridSize) * W,
-            y: ((tf.y - cmap.startTileY) / cmap.gridSize) * H
+            x: mapOx + ((tf.x - cmap.startTileX) / cmap.gridSize) * mapSize,
+            y: mapOy + ((tf.y - cmap.startTileY) / cmap.gridSize) * mapSize
           };
         }
-        // Dynamic vector radar auto-fit projection when no cached map covers area
         let minLat = lat, maxLat = lat, minLon = lon, maxLon = lon;
         pts.forEach((p) => {
           if (p.lat < minLat) minLat = p.lat;
@@ -2799,46 +3524,36 @@
           if (p.lon < minLon) minLon = p.lon;
           if (p.lon > maxLon) maxLon = p.lon;
         });
-        const padSpan = 0.0006;
-        const latSpan = Math.max(maxLat - minLat, padSpan);
-        const lonSpan = Math.max(maxLon - minLon, padSpan);
-        const margin = 44;
-        const x = margin + ((lon - minLon) / lonSpan) * (W - margin * 2);
-        const y = H - margin - ((lat - minLat) / latSpan) * (H - margin * 2);
-        return { x, y };
+        const latSpan = Math.max(maxLat - minLat, 0.0006);
+        const lonSpan = Math.max(maxLon - minLon, 0.0006);
+        const margin = 42;
+        return {
+          x: margin + ((lon - minLon) / lonSpan) * (W - margin * 2),
+          y: H - margin - ((lat - minLat) / latSpan) * (H - margin * 2)
+        };
       };
 
       if (usingCachedMap && stepRuntime.cachedMapImgEl) {
-        ctx.drawImage(stepRuntime.cachedMapImgEl, 0, 0, W, H);
+        ctx.drawImage(stepRuntime.cachedMapImgEl, mapOx, mapOy, mapSize, mapSize);
       } else {
-        // Draw brutalist coordinate radar grid
-        ctx.strokeStyle = "#222222";
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
         ctx.lineWidth = 1;
-        for (let g = 40; g < W; g += 40) {
-          ctx.beginPath();
-          ctx.moveTo(g, 0);
-          ctx.lineTo(g, H);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(0, g);
-          ctx.lineTo(W, g);
-          ctx.stroke();
+        for (let x = 40; x < W; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
         }
-        // Center crosshair
-        ctx.strokeStyle = "#444444";
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 12, H / 2);
-        ctx.lineTo(W / 2 + 12, H / 2);
-        ctx.moveTo(W / 2, H / 2 - 12);
-        ctx.lineTo(W / 2, H / 2 + 12);
-        ctx.stroke();
+        for (let y = 40; y < H; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
       }
 
-      // Draw walked GPS route polyline
       if (pts.length >= 2) {
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 3;
-        ctx.lineJoin = "miter";
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, theme.accent1);
+        grad.addColorStop(1, theme.mode === "3-tone" ? theme.accent2 : theme.accent1);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
         ctx.beginPath();
         pts.forEach((p, i) => {
           const xy = project(p.lat, p.lon);
@@ -2848,59 +3563,46 @@
         ctx.stroke();
       }
 
-      // Draw Start Marker
       if (pts.length >= 1) {
         const s = project(pts[0].lat, pts[0].lon);
-        ctx.fillStyle = "#000000";
-        ctx.fillRect(s.x - 5, s.y - 5, 10, 10);
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(s.x - 5, s.y - 5, 10, 10);
+        ctx.fillStyle = "#08090C";
+        ctx.beginPath(); ctx.arc(s.x, s.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = theme.accent1;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
       }
 
-      // Draw Current / Last Known Marker
       const lastPt = pts.length > 0 ? pts[pts.length - 1] : draft.lastFix;
       if (lastPt) {
         const cur = project(lastPt.lat, lastPt.lon);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(cur.x - 5, cur.y - 5, 10, 10);
-        ctx.strokeStyle = "#000000";
+        ctx.fillStyle = theme.accent1;
+        ctx.beginPath(); ctx.arc(cur.x, cur.y, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#08090C";
         ctx.lineWidth = 2;
-        ctx.strokeRect(cur.x - 5, cur.y - 5, 10, 10);
-
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(cur.x - 11, cur.y - 11, 22, 22);
+        ctx.stroke();
       } else {
-        ctx.fillStyle = "#777777";
-        ctx.font = "12px monospace";
+        ctx.fillStyle = "#8E95A2";
+        ctx.font = "600 12px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("NO GPS ROUTE POINTS RECORDED", W / 2, H / 2 - 18);
-        ctx.fillText("START TRACKING OR SYNC MAP SNAPSHOT", W / 2, H / 2 + 24);
+        ctx.fillText("NO GPS POINTS RECORDED YET", W / 2, H / 2 - 8);
+        ctx.fillText("TAP START TRACKING OR SYNC MAP ONLINE", W / 2, H / 2 + 14);
       }
 
-      // Corner HUD tag
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(6, 6, 210, 22);
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(6, 6, 210, 22);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "10px monospace";
+      // Mode pill overlay
+      ctx.fillStyle = "rgba(11, 12, 14, 0.82)";
+      ctx.fillRect(10, 10, 210, 24);
+      ctx.fillStyle = "#F5F7FA";
+      ctx.font = "700 10px monospace";
       ctx.textAlign = "left";
-      ctx.fillText(
-        usingCachedMap ? "MODE: CACHED OSM SNAPSHOT" : "MODE: OFFLINE VECTOR RADAR",
-        12,
-        20
-      );
+      ctx.fillText(usingCachedMap ? "CACHED OSM MAP" : "OFFLINE VECTOR RADAR", 18, 25);
 
       if (usingCachedMap) {
-        ctx.fillStyle = "rgba(0,0,0,0.8)";
-        ctx.fillRect(W - 140, H - 22, 134, 16);
+        ctx.fillStyle = "rgba(11, 12, 14, 0.78)";
+        ctx.fillRect(W - 134, H - 22, 126, 16);
         ctx.fillStyle = "#CCCCCC";
         ctx.font = "9px monospace";
         ctx.textAlign = "right";
-        ctx.fillText("(C) OPENSTREETMAP", W - 10, H - 11);
+        ctx.fillText("(C) OPENSTREETMAP", W - 12, H - 11);
       }
     }
 
@@ -2909,7 +3611,9 @@
       const ctx = canvasEl.getContext("2d");
       const W = canvasEl.width;
       const H = canvasEl.height;
-      ctx.fillStyle = "#000000";
+      const theme = getActiveTheme();
+
+      ctx.fillStyle = "#08090C";
       ctx.fillRect(0, 0, W, H);
 
       let minLat = points[0].lat, maxLat = points[0].lat;
@@ -2924,8 +3628,9 @@
       const lonSpan = Math.max(maxLon - minLon, 0.0003);
       const pad = 16;
 
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = theme.accent1;
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
       ctx.beginPath();
       points.forEach((p, i) => {
         const x = pad + ((p.lon - minLon) / lonSpan) * (W - pad * 2);
@@ -2943,29 +3648,38 @@
       const km = draft.distanceMeters / 1000;
       const kcal = computeWalkCalories(draft.steps, draft.distanceMeters, user);
 
+      // Update Step drawer metrics
       document.getElementById("step-count-val").textContent = String(draft.steps);
       document.getElementById("step-dist-val").textContent = `${km.toFixed(2)} KM`;
       document.getElementById("step-kcal-val").textContent = kcal.toFixed(2);
 
+      // Update Bento Hero Steps tile
+      document.getElementById("hero-steps-val").textContent = draft.steps.toLocaleString();
+      document.getElementById("hero-dist-sub").textContent = `${km.toFixed(2)} KM // ${kcal.toFixed(0)} KCAL`;
+
       let speedLabel = `${stepRuntime.currentSpeedKmh.toFixed(1)} KM/H`;
       if (!stepRuntime.active) speedLabel = "OFF";
-      else if (stepRuntime.drivingPaused) speedLabel = "DRIVING PAUSE";
+      else if (stepRuntime.drivingPaused) speedLabel = "DRIVE PAUSE";
       document.getElementById("step-speed-val").textContent = speedLabel;
 
       const badge = document.getElementById("step-state-badge");
+      const heroPill = document.getElementById("hero-step-pill");
       if (stepRuntime.active && !stepRuntime.drivingPaused) {
-        badge.textContent = "TRACKING LIVE";
+        badge.textContent = "LIVE";
         badge.classList.add("inverted");
+        if (heroPill) heroPill.textContent = "LIVE";
       } else if (stepRuntime.drivingPaused) {
-        badge.textContent = "AUTO-PAUSED (DRIVE)";
+        badge.textContent = "DRIVE PAUSE";
         badge.classList.add("inverted");
+        if (heroPill) heroPill.textContent = "PAUSED";
       } else {
-        badge.textContent = "PAUSED / OFF";
+        badge.textContent = "PAUSED";
         badge.classList.remove("inverted");
+        if (heroPill) heroPill.textContent = "OFF";
       }
 
       const toggleBtn = document.getElementById("btn-step-toggle");
-      toggleBtn.textContent = stepRuntime.active ? "TRACKING RUNNING..." : "START TRACKING";
+      toggleBtn.textContent = stepRuntime.active ? "TRACKING LIVE..." : "START TRACKING";
       toggleBtn.disabled = stepRuntime.active;
 
       const driveBtn = document.getElementById("btn-drive-guard");
@@ -2973,36 +3687,29 @@
       driveBtn.classList.toggle("active", stepRuntime.driveGuard);
 
       const wakeBtn = document.getElementById("btn-wake-lock");
-      wakeBtn.textContent = `KEEP SCREEN AWAKE: ${stepRuntime.wakeLockRequested ? "ON" : "OFF"}`;
+      wakeBtn.textContent = `KEEP AWAKE: ${stepRuntime.wakeLockRequested ? "ON" : "OFF"}`;
       wakeBtn.classList.toggle("active", stepRuntime.wakeLockRequested);
 
-      const modeName = SENSOR_MODES[stepRuntime.sensorModeIndex];
-      document.getElementById("btn-sensor-mode").textContent = `SOURCE: ${modeName}`;
+      document.getElementById("btn-sensor-mode").textContent = `SOURCE: ${SENSOR_MODES[stepRuntime.sensorModeIndex]}`;
 
       const coordsEl = document.getElementById("map-coords-label");
-      if (draft.lastFix) {
-        coordsEl.textContent = `LAST FIX: ${draft.lastFix.lat.toFixed(5)}, ${draft.lastFix.lon.toFixed(5)} (${draft.points.length} PTS)`;
-      } else {
-        coordsEl.textContent = "LAST FIX: NO GPS FIX YET";
-      }
+      coordsEl.textContent = draft.lastFix
+        ? `FIX: ${draft.lastFix.lat.toFixed(5)}, ${draft.lastFix.lon.toFixed(5)} (${draft.points.length} PTS)`
+        : "LAST FIX: NO GPS FIX YET";
 
       const cacheEl = document.getElementById("map-cache-label");
-      if (user.cachedMap && user.cachedMap.syncedAt) {
-        cacheEl.textContent = `MAP SNAPSHOT: CACHED (${user.cachedMap.syncedAt.slice(0, 10)})`;
-      } else {
-        cacheEl.textContent = "MAP SNAPSHOT: NOT SYNCED";
-      }
+      cacheEl.textContent = user.cachedMap && user.cachedMap.syncedAt
+        ? `MAP: CACHED (${user.cachedMap.syncedAt.slice(0, 10)})`
+        : "MAP: NOT SYNCED";
 
       drawRouteCanvas();
+      updateSessionBar();
     }
 
     function saveWalkToDayLog() {
       const user = getCurrentUser();
       if (!user) return;
-      if (!user.biometrics) {
-        checkBiometricsGate();
-        return;
-      }
+      if (!user.biometrics) { checkBiometricsGate(); return; }
 
       const draft = user.walkDraft;
       if (draft.steps <= 0 && draft.distanceMeters < 10) {
@@ -3010,13 +3717,12 @@
         return;
       }
 
-      stopStepTracking("WALK SAVED TO DAY LOG.");
+      stopStepTracking("WALK SAVED TO LOG.");
       const dateKey = getLocalDateKey();
       const km = Number((draft.distanceMeters / 1000).toFixed(2));
       const kcal = computeWalkCalories(draft.steps, draft.distanceMeters, user);
       const durationSec = draft.startedAt ? Math.max(1, Math.round((Date.now() - draft.startedAt) / 1000)) : 0;
 
-      // Downsample stored route to max 120 points for compact storage
       let savedPoints = draft.points;
       if (savedPoints.length > 120) {
         const stride = Math.ceil(savedPoints.length / 120);
@@ -3044,49 +3750,117 @@
       user.logs[dateKey].push(walkRecord);
 
       if (!Array.isArray(user.activeDaysList)) user.activeDaysList = [];
-      if (!user.activeDaysList.includes(dateKey)) {
-        user.activeDaysList.push(dateKey);
-      }
+      if (!user.activeDaysList.includes(dateKey)) user.activeDaysList.push(dateKey);
 
-      // Reset current draft while retaining lastFix
       const prevFix = draft.lastFix;
-      user.walkDraft = {
-        steps: 0,
-        distanceMeters: 0,
-        startedAt: null,
-        activeSec: 0,
-        points: [],
-        lastFix: prevFix
-      };
+      user.walkDraft = { steps: 0, distanceMeters: 0, startedAt: null, activeSec: 0, points: [], lastFix: prevFix };
 
       const res = saveDB();
-      if (!res.ok) {
-        setStepStatus(res.error, true);
-        return;
-      }
+      if (!res.ok) { setStepStatus(res.error, true); return; }
+
       updateHeader();
-      setStepStatus(`WALK LOGGED TO ${dateKey}: ${walkRecord.steps} STEPS | ${km} KM | ${kcal} KCAL.`, true);
+      setStepStatus(`WALK LOGGED (${dateKey}): ${walkRecord.steps} STEPS | ${km} KM | ${kcal} KCAL.`, true);
       renderStepUI();
     }
 
     /* =====================================================================
-       10. CALENDAR ENGINE (STRICTLY DEC 1, 2026 - DEC 31, 2027)
+       9. WEEKLY STATS, STREAKS, CIRCULAR CALENDAR & CARD DAY LOG
        ===================================================================== */
     const MONTH_NAMES = [
       "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
       "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
     ];
+    const SHORT_DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+    function computeLongestStreak(activeDaysList) {
+      if (!Array.isArray(activeDaysList) || activeDaysList.length === 0) return 0;
+      const sorted = [...new Set(activeDaysList)].sort();
+      let best = 1;
+      let cur = 1;
+      for (let i = 1; i < sorted.length; i++) {
+        const d1 = new Date(sorted[i - 1] + "T00:00:00");
+        const d2 = new Date(sorted[i] + "T00:00:00");
+        const diffDays = Math.round((d2 - d1) / 86400000);
+        if (diffDays === 1) {
+          cur++;
+          if (cur > best) best = cur;
+        } else if (diffDays > 1) {
+          cur = 1;
+        }
+      }
+      return best;
+    }
+
+    function renderWeeklyStats() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const anchor = new Date();
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(anchor);
+        d.setDate(anchor.getDate() - i);
+        const key = getLocalDateKey(d);
+        const logs = Array.isArray(user.logs[key]) ? user.logs[key] : [];
+        const kcal = logs.reduce((s, x) => s + (Number(x.totalKcal) || 0), 0);
+        const sec = logs.reduce((s, x) => s + (Number(x.totalActiveSec) || 0), 0);
+        days.push({
+          key,
+          label: SHORT_DAYS[d.getDay()],
+          sessions: logs.length,
+          kcal,
+          sec
+        });
+      }
+
+      const weekSessions = days.reduce((s, d) => s + d.sessions, 0);
+      const weekSec = days.reduce((s, d) => s + d.sec, 0);
+      const weekKcal = days.reduce((s, d) => s + d.kcal, 0);
+      const maxKcal = Math.max(10, ...days.map((d) => d.kcal));
+
+      let bestIdx = -1;
+      let bestVal = 0;
+      days.forEach((d, idx) => {
+        if (d.kcal > bestVal) { bestVal = d.kcal; bestIdx = idx; }
+      });
+
+      document.getElementById("week-range-label").textContent = `${days[0].key.slice(5)} TO ${days[6].key.slice(5)}`;
+      document.getElementById("week-workouts-val").textContent = String(weekSessions);
+      document.getElementById("week-time-val").textContent = `${Math.round(weekSec / 60)}m`;
+      document.getElementById("week-kcal-val").textContent = String(Math.round(weekKcal));
+
+      const chart = document.getElementById("weekly-bar-chart");
+      chart.innerHTML = days.map((d, idx) => {
+        const hPct = d.kcal > 0 ? Math.max(14, Math.round((d.kcal / maxKcal) * 100)) : 8;
+        const isBest = idx === bestIdx && d.kcal > 0;
+        return `
+          <div class="bar-col">
+            ${isBest ? `<span class="bar-best-tag">BEST</span>` : `<span style="height:14px;"></span>`}
+            <div class="bar-fill ${d.kcal > 0 ? "active" : ""}" style="height:${hPct}%;"></div>
+            <div class="bar-day-lbl">${d.label}</div>
+          </div>
+        `;
+      }).join("");
+
+      // All-time highest single-day burn & longest streak
+      let maxAllDayKcal = 0;
+      Object.values(user.logs || {}).forEach((arr) => {
+        if (!Array.isArray(arr)) return;
+        const sum = arr.reduce((s, x) => s + (Number(x.totalKcal) || 0), 0);
+        if (sum > maxAllDayKcal) maxAllDayKcal = sum;
+      });
+
+      document.getElementById("stat-streak-val").textContent = `${computeLongestStreak(user.activeDaysList)} Days`;
+      document.getElementById("stat-best-kcal-val").textContent = `${Math.round(maxAllDayKcal)} kcal`;
+    }
 
     function renderCalendar() {
       const user = getCurrentUser();
       if (!user) return;
 
       document.getElementById("cal-month-label").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
-
-      const isAtMin = calYear === 2026 && calMonth === 11;
-      const isAtMax = calYear === 2027 && calMonth === 11;
-      document.getElementById("cal-prev").disabled = isAtMin;
-      document.getElementById("cal-next").disabled = isAtMax;
+      document.getElementById("cal-prev").disabled = (calYear === 2026 && calMonth === 11);
+      document.getElementById("cal-next").disabled = (calYear === 2027 && calMonth === 11);
 
       const grid = document.getElementById("cal-grid");
       grid.innerHTML = "";
@@ -3107,9 +3881,9 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cal-day" + (hasLog ? " has-log" : "") + (isSelected ? " is-selected" : "");
+        btn.className = "cal-day num" + (hasLog ? " has-log" : "") + (isSelected ? " is-selected" : "");
         btn.dataset.date = dateKey;
-        btn.innerHTML = `<span>${day}</span>${hasLog ? '<span class="cal-dot"></span>' : ""}`;
+        btn.textContent = String(day);
         grid.appendChild(btn);
       }
 
@@ -3135,105 +3909,102 @@
             ? `https://www.google.com/maps?q=${sess.lastFix.lat},${sess.lastFix.lon}`
             : "";
           return `
-            <div style="border:1px solid #444; padding:10px; margin-bottom:10px; background:#000;">
-              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid #444; padding-bottom:6px; margin-bottom:8px; font-weight:700; font-size:12px;">
-                <span>LOG #${idx + 1} // ${sess.routineName}</span>
-                <span>WEIGHT: ${sess.weightKg} KG | BMI: ${sess.bmi} (${sess.bmiCategory})</span>
+            <div class="log-card">
+              <div class="log-card-head">
+                <strong style="font-size:13px;">WALK #${idx + 1} // ${sess.routineName}</strong>
+                <span class="mini-pill">${sess.weightKg} KG // BMI ${sess.bmi}</span>
               </div>
-              <div class="session-bar" style="margin-bottom:8px;">
-                <div class="stat-cell">
+              <div class="kpi-strip">
+                <div class="kpi-pill">
                   <div class="stat-label">STEPS</div>
-                  <div class="stat-value">${sess.steps}</div>
+                  <div class="stat-value num">${sess.steps}</div>
                 </div>
-                <div class="stat-cell">
+                <div class="kpi-pill">
                   <div class="stat-label">DISTANCE</div>
-                  <div class="stat-value">${Number(sess.distanceKm).toFixed(2)} KM</div>
+                  <div class="stat-value num">${Number(sess.distanceKm).toFixed(2)} KM</div>
                 </div>
-                <div class="stat-cell">
-                  <div class="stat-label">DURATION</div>
-                  <div class="stat-value">${formatSeconds(sess.totalActiveSec)}</div>
+                <div class="kpi-pill">
+                  <div class="stat-label">TIME</div>
+                  <div class="stat-value num">${formatSeconds(sess.totalActiveSec)}</div>
                 </div>
-                <div class="stat-cell">
-                  <div class="stat-label">TOTAL KCAL</div>
-                  <div class="stat-value">${Number(sess.totalKcal).toFixed(2)}</div>
+                <div class="kpi-pill">
+                  <div class="stat-label">KCAL</div>
+                  <div class="stat-value num" style="color:var(--accent-1);">${Number(sess.totalKcal).toFixed(1)}</div>
                 </div>
               </div>
-              ${Array.isArray(sess.points) && sess.points.length > 0 ? `
-                <canvas id="${canvasId}" class="mini-route-canvas" width="260" height="140"></canvas>
-              ` : `<div style="font-size:11px; color:var(--muted);">INDOOR / MOTION-ONLY WALK (NO GPS ROUTE POINTS).</div>`}
-              ${gmapsUrl ? `
-                <div style="margin-top:8px;">
-                  <a href="${gmapsUrl}" target="_blank" rel="noopener" style="color:#FFF; font-size:11px; text-transform:uppercase;">OPEN LAST FIX IN GOOGLE MAPS</a>
-                </div>
-              ` : ""}
+              ${Array.isArray(sess.points) && sess.points.length > 0
+                ? `<canvas id="${canvasId}" class="mini-route-canvas" width="280" height="140"></canvas>`
+                : `<div style="font-size:11px; color:var(--muted);">INDOOR / MOTION-ONLY WALK.</div>`}
+              ${gmapsUrl ? `<div style="margin-top:8px;"><a href="${gmapsUrl}" target="_blank" rel="noopener" style="color:var(--accent-1); font-size:11px; font-weight:700;">OPEN LAST FIX IN GOOGLE MAPS</a></div>` : ""}
             </div>
           `;
         }
 
         return `
-          <div style="border:1px solid #444; padding:10px; margin-bottom:10px; background:#000;">
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid #444; padding-bottom:6px; margin-bottom:8px; font-weight:700; font-size:12px;">
-              <span>LOG #${idx + 1} // ${sess.routineName}</span>
-              <span>WEIGHT: ${sess.weightKg} KG | BMI: ${sess.bmi} (${sess.bmiCategory})</span>
+          <div class="log-card">
+            <div class="log-card-head">
+              <strong style="font-size:13px;">SESSION #${idx + 1} // ${sess.routineName}</strong>
+              <span class="mini-pill">${sess.weightKg} KG // BMI ${sess.bmi} (${sess.bmiCategory})</span>
             </div>
-            <div class="session-bar" style="margin-bottom:8px;">
-              <div class="stat-cell">
-                <div class="stat-label">ACTIVE TIME</div>
-                <div class="stat-value">${formatSeconds(sess.totalActiveSec)}</div>
+            <div class="kpi-strip">
+              <div class="kpi-pill">
+                <div class="stat-label">TIME</div>
+                <div class="stat-value num">${formatSeconds(sess.totalActiveSec)}</div>
               </div>
-              <div class="stat-cell">
-                <div class="stat-label">TOTAL REPS</div>
-                <div class="stat-value">${sess.totalReps || 0}</div>
+              <div class="kpi-pill">
+                <div class="stat-label">REPS</div>
+                <div class="stat-value num">${sess.totalReps || 0}</div>
               </div>
-              <div class="stat-cell">
-                <div class="stat-label">COMPLETED</div>
-                <div class="stat-value">${sess.completedCount} DONE / ${sess.partialCount || 0} PART</div>
+              <div class="kpi-pill">
+                <div class="stat-label">DONE</div>
+                <div class="stat-value num">${sess.completedCount + (sess.partialCount || 0)}</div>
               </div>
-              <div class="stat-cell">
-                <div class="stat-label">TOTAL KCAL</div>
-                <div class="stat-value">${Number(sess.totalKcal).toFixed(2)}</div>
+              <div class="kpi-pill">
+                <div class="stat-label">KCAL</div>
+                <div class="stat-value num" style="color:var(--accent-1);">${Number(sess.totalKcal).toFixed(1)}</div>
               </div>
             </div>
-            <div class="table-scroll">
-              <table class="clinical-table">
-                <thead>
-                  <tr>
-                    <th>EXERCISE</th>
-                    <th>STATUS</th>
-                    <th>TIME</th>
-                    <th>REPS / CADENCE</th>
-                    <th>KCAL</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${sess.exercises.map((ex) => `
-                    <tr>
-                      <td>${ex.name}</td>
-                      <td>${ex.status}</td>
-                      <td>${ex.durationSec}s</td>
-                      <td>${ex.reps > 0 ? `${ex.reps} (${ex.cadenceRpm}/M)` : "-"}</td>
-                      <td>${Number(ex.kcal).toFixed(2)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
+            <div class="log-ex-list">
+              ${sess.exercises.map((ex) => `
+                <div class="log-ex-row">
+                  <div>
+                    <div class="log-ex-name">${ex.name}</div>
+                    <div class="log-ex-meta num">${ex.status} // ${ex.durationSec}s ${ex.reps > 0 ? "// " + ex.reps + " (" + ex.cadenceRpm + "/M)" : ""}</div>
+                  </div>
+                  <div class="log-ex-right num" style="font-weight:800;">${Number(ex.kcal).toFixed(2)} kcal</div>
+                </div>
+              `).join("")}
             </div>
           </div>
         `;
       }).join("");
 
-      // Render mini route canvases after DOM injection
       sessions.forEach((sess, idx) => {
         if (sess.type === "WALK" && Array.isArray(sess.points) && sess.points.length > 0) {
-          const el = document.getElementById(`mini-route-${dateKey}-${idx}`);
-          drawMiniRouteCanvas(el, sess.points);
+          drawMiniRouteCanvas(document.getElementById(`mini-route-${dateKey}-${idx}`), sess.points);
         }
       });
     }
 
     /* =====================================================================
-       11. BIOMETRICS & DATA / MEDIA PAGES
+       10. PROFILE (THEME STUDIO + BIOMETRICS) & DATA PAGE
        ===================================================================== */
+    function renderThemePresets() {
+      const grid = document.getElementById("preset-grid");
+      if (!grid) return;
+      grid.innerHTML = THEME_PRESETS.map((p) => {
+        const swatchBg = p.mode === "3-tone"
+          ? `linear-gradient(135deg, ${p.accent1}, ${p.accent2})`
+          : p.accent1;
+        return `
+          <button type="button" class="preset-chip" data-preset="${p.id}">
+            <span class="preset-swatch" style="background:${swatchBg};"></span>
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
     function renderBiometricsPage() {
       const user = getCurrentUser();
       if (!user) return;
@@ -3245,7 +4016,6 @@
         document.getElementById("bio-cat-val").textContent = b.category;
         document.getElementById("bio-input-height").value = b.heightCm;
         document.getElementById("bio-input-weight").value = b.weightKg;
-
         const nextDue = new Date(Number(b.updatedAt) + THIRTY_DAYS_MS);
         document.getElementById("bio-next-due").textContent = `NEXT RE-ENTRY: ${getLocalDateKey(nextDue)}`;
       } else {
@@ -3256,19 +4026,22 @@
         document.getElementById("bio-next-due").textContent = "NEXT RE-ENTRY: IMMEDIATE";
       }
 
-      const tbody = document.getElementById("bio-history-body");
+      const list = document.getElementById("bio-history-list");
       const hist = Array.isArray(user.biometricsHistory) ? user.biometricsHistory : [];
       if (hist.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5">NO MEASUREMENTS LOGGED.</td></tr>`;
+        list.innerHTML = `<div class="alert-box">NO MEASUREMENTS LOGGED YET.</div>`;
       } else {
-        tbody.innerHTML = hist.map((item) => `
-          <tr>
-            <td>${item.date}</td>
-            <td>${item.heightCm}</td>
-            <td>${item.weightKg}</td>
-            <td>${Number(item.bmi).toFixed(1)}</td>
-            <td>${item.category}</td>
-          </tr>
+        list.innerHTML = hist.map((item) => `
+          <div class="history-row-card">
+            <div>
+              <div style="font-weight:800;" class="num">${item.date}</div>
+              <div style="font-size:11px; color:var(--muted);" class="num">${item.heightCm} CM // ${item.weightKg} KG</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:900; color:var(--accent-1);" class="num">BMI ${Number(item.bmi).toFixed(1)}</div>
+              <div style="font-size:10px; font-weight:700; color:var(--muted);">${item.category}</div>
+            </div>
+          </div>
         `).join("");
       }
     }
@@ -3283,17 +4056,17 @@
         const src = getExerciseImageSrc(ex);
         const typeLabel = !src ? "NONE" : (src.startsWith("data:") ? "LOCAL UPLOAD" : "EXTERNAL URL");
         return `
-          <div style="border:1px solid #444; padding:10px; margin-bottom:8px; background:#000;">
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:12px; font-weight:700;">
-              <span>${ex.name.toUpperCase()}</span>
-              <span>${typeLabel}</span>
+          <div class="history-row-card">
+            <div>
+              <div style="font-weight:700; font-size:12px;">${ex.name}</div>
+              <div style="font-size:10px; color:var(--muted);">${typeLabel}</div>
             </div>
-            <div class="media-btn-row">
-              <label class="file-upload-label" style="min-height:36px; padding:6px 10px; font-size:11px;">
+            <div style="display:flex; gap:6px;">
+              <label class="file-upload-label" style="min-height:34px; padding:6px 10px; font-size:10px;">
                 UPLOAD
                 <input type="file" accept="image/*" data-file-ex="${ex.id}">
               </label>
-              ${src ? `<button type="button" data-action="clear-img" data-ex="${ex.id}" style="min-height:36px; padding:6px 10px; font-size:11px;">CLEAR</button>` : ""}
+              ${src ? `<button type="button" data-action="clear-img" data-ex="${ex.id}" style="min-height:34px; padding:6px 10px; font-size:10px;">CLEAR</button>` : ""}
             </div>
           </div>
         `;
@@ -3311,57 +4084,56 @@
       try {
         const parsed = JSON.parse(rawText);
         if (!parsed || typeof parsed !== "object" || !parsed.users || typeof parsed.users !== "object") {
-          showJsonStatus("INVALID BACKUP STRUCTURE. MISSING USERS OBJECT.", true);
+          showJsonStatus("INVALID BACKUP STRUCTURE.", true);
           return;
         }
         db = parsed;
         const res = saveDB();
-        if (!res.ok) {
-          showJsonStatus(res.error, true);
-          return;
-        }
-        applySiteIcon();
+        if (!res.ok) { showJsonStatus(res.error, true); return; }
+        applyTheme(getActiveTheme());
         if (db.currentUser && db.users[db.currentUser]) {
           enterApp();
           switchPage("data");
-          showJsonStatus("BACKUP IMPORTED AND RESTORED SUCCESSFULLY.", true);
+          showJsonStatus("BACKUP IMPORTED AND RESTORED.", true);
         } else {
           renderAuthScreen();
           showAuthMessage("BACKUP IMPORTED. SIGN IN WITH RESTORED ACCOUNT.", true);
         }
       } catch (e) {
-        showJsonStatus("JSON PARSE ERROR. VERIFY BACKUP CONTENT.", true);
+        showJsonStatus("JSON PARSE ERROR.", true);
       }
     }
 
     /* =====================================================================
-       12. NAVIGATION & EVENT WIRING
+       11. NAVIGATION & EVENT WIRING
        ===================================================================== */
     function switchPage(pageName) {
       activePage = pageName;
-      ["workout", "steps", "calendar", "biometrics", "data"].forEach((p) => {
+      ["train", "stats", "profile", "data"].forEach((p) => {
         document.getElementById(`page-${p}`).classList.toggle("hidden", p !== pageName);
       });
-      document.querySelectorAll("nav.app-nav button").forEach((btn) => {
+      document.querySelectorAll("nav.bottom-nav button").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.page === pageName);
       });
 
-      if (pageName === "workout") {
+      if (pageName === "train") {
         renderWorkoutExercises();
-        updateSessionBar();
-      } else if (pageName === "steps") {
         renderStepUI();
-      } else if (pageName === "calendar") {
+        updateSessionBar();
+      } else if (pageName === "stats") {
+        renderWeeklyStats();
         renderCalendar();
-      } else if (pageName === "biometrics") {
+      } else if (pageName === "profile") {
+        applyTheme(getActiveTheme());
         renderBiometricsPage();
       } else if (pageName === "data") {
         renderDataPage();
       }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function bindEvents() {
-      // Auth tabs
+      // Auth
       document.getElementById("tab-login").addEventListener("click", () => {
         authMode = "login";
         document.getElementById("tab-login").classList.add("active");
@@ -3380,7 +4152,6 @@
 
       document.getElementById("auth-form").addEventListener("submit", handleAuthSubmit);
 
-      // Sign out
       document.getElementById("btn-signout").addEventListener("click", () => {
         stopRunningTimerOnly();
         stopStepTracking("SIGNED OUT.");
@@ -3389,24 +4160,40 @@
         renderAuthScreen();
       });
 
-      // Nav
-      document.querySelectorAll("nav.app-nav button").forEach((btn) => {
+      document.getElementById("btn-quick-theme").addEventListener("click", () => switchPage("profile"));
+
+      // Bottom Nav
+      document.querySelectorAll("nav.bottom-nav button").forEach((btn) => {
         btn.addEventListener("click", () => switchPage(btn.dataset.page));
       });
 
-      // Routine switcher (A / B / C)
+      // Collapsible Step Counter drawer inside Train tab
+      document.getElementById("steps-toggle-drawer").addEventListener("click", () => {
+        stepsDrawerOpen = !stepsDrawerOpen;
+        document.getElementById("steps-drawer-body").classList.toggle("hidden", !stepsDrawerOpen);
+        if (stepsDrawerOpen) drawRouteCanvas();
+      });
+
+      // Routines A / B / C
       document.getElementById("btn-routine-A").addEventListener("click", () => initSessionState("A"));
       document.getElementById("btn-routine-B").addEventListener("click", () => initSessionState("B"));
       document.getElementById("btn-routine-C").addEventListener("click", () => initSessionState("C"));
 
-      // Session actions
+      // Spotlight stop / skip buttons
+      document.getElementById("spot-btn-stop").addEventListener("click", () => {
+        if (runningExerciseId) pauseForStopConfirm(runningExerciseId);
+      });
+      document.getElementById("spot-btn-skip").addEventListener("click", () => {
+        if (runningExerciseId) skipExercise(runningExerciseId);
+      });
+
       document.getElementById("btn-finish-session").addEventListener("click", finishAndSaveSession);
       document.getElementById("btn-reset-session").addEventListener("click", () => initSessionState(activeRoutineId));
 
-      // Step counter controls
+      // Step Counter & Map Controls
       document.getElementById("btn-step-toggle").addEventListener("click", startStepTracking);
       document.getElementById("btn-step-pause-drive").addEventListener("click", () => {
-        stopStepTracking("TRACKING SWITCHED OFF (STILL / DRIVING MODE).");
+        stopStepTracking("SWITCHED OFF (STILL / DRIVING MODE).");
       });
 
       document.getElementById("btn-drive-guard").addEventListener("click", () => {
@@ -3417,52 +4204,33 @@
 
       document.getElementById("btn-wake-lock").addEventListener("click", async () => {
         stepRuntime.wakeLockRequested = !stepRuntime.wakeLockRequested;
-        if (stepRuntime.wakeLockRequested && stepRuntime.active) {
-          await requestWakeLockIfEnabled();
-        } else {
-          await releaseWakeLock();
-        }
+        if (stepRuntime.wakeLockRequested && stepRuntime.active) await requestWakeLockIfEnabled();
+        else await releaseWakeLock();
         renderStepUI();
       });
 
       document.getElementById("btn-sensor-mode").addEventListener("click", () => {
         stepRuntime.sensorModeIndex = (stepRuntime.sensorModeIndex + 1) % SENSOR_MODES.length;
-        const wasActive = stepRuntime.active;
-        if (wasActive) {
-          stopStepTracking();
-          startStepTracking();
-        } else {
-          renderStepUI();
-        }
+        if (stepRuntime.active) { stopStepTracking(); startStepTracking(); }
+        else renderStepUI();
       });
 
       document.getElementById("btn-sync-map").addEventListener("click", syncOfflineMapSnapshot);
-
       document.getElementById("btn-open-gmaps").addEventListener("click", () => {
         const user = getCurrentUser();
         if (!user || !user.walkDraft.lastFix) {
-          setStepStatus("NO GPS FIX RECORDED YET TO OPEN IN GOOGLE MAPS.", true);
+          setStepStatus("NO GPS FIX YET TO OPEN IN GOOGLE MAPS.", true);
           return;
         }
-        const { lat, lon } = user.walkDraft.lastFix;
-        window.open(`https://www.google.com/maps?q=${lat},${lon}`, "_blank", "noopener");
+        window.open(`https://www.google.com/maps?q=${user.walkDraft.lastFix.lat},${user.walkDraft.lastFix.lon}`, "_blank", "noopener");
       });
-
       document.getElementById("btn-save-walk").addEventListener("click", saveWalkToDayLog);
-
       document.getElementById("btn-clear-walk").addEventListener("click", () => {
         const user = getCurrentUser();
         if (!user) return;
         stopStepTracking("CURRENT WALK CLEARED.");
         const prevFix = user.walkDraft.lastFix;
-        user.walkDraft = {
-          steps: 0,
-          distanceMeters: 0,
-          startedAt: null,
-          activeSec: 0,
-          points: [],
-          lastFix: prevFix
-        };
+        user.walkDraft = { steps: 0, distanceMeters: 0, startedAt: null, activeSec: 0, points: [], lastFix: prevFix };
         saveDB();
         renderStepUI();
       });
@@ -3480,23 +4248,17 @@
           adjustRepsInput(repsBtn.dataset.ex, parseInt(repsBtn.dataset.repsDelta, 10));
           return;
         }
-
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
         const action = btn.dataset.action;
         const exId = btn.dataset.ex;
 
-        if (action === "start" || action === "resume") {
-          startExerciseTimer(exId);
-        } else if (action === "stop") {
-          pauseForStopConfirm(exId);
-        } else if (action === "skip") {
-          skipExercise(exId);
-        } else if (action === "confirm-complete") {
-          confirmExerciseSet(exId, "COMPLETED");
-        } else if (action === "confirm-partial") {
-          confirmExerciseSet(exId, "PARTIAL");
-        } else if (action === "toggle-media") {
+        if (action === "start" || action === "resume") startExerciseTimer(exId);
+        else if (action === "stop") pauseForStopConfirm(exId);
+        else if (action === "skip") skipExercise(exId);
+        else if (action === "confirm-complete") confirmExerciseSet(exId, "COMPLETED");
+        else if (action === "confirm-partial") confirmExerciseSet(exId, "PARTIAL");
+        else if (action === "toggle-media") {
           openMediaPanels[exId] = !openMediaPanels[exId];
           renderWorkoutExercises();
         } else if (action === "save-img-url") {
@@ -3505,21 +4267,15 @@
           const user = getCurrentUser();
           if (!user) return;
           if (!user.exerciseImages) user.exerciseImages = {};
-          if (!cleaned) {
-            delete user.exerciseImages[exId];
-          } else {
-            user.exerciseImages[exId] = cleaned;
-          }
+          if (!cleaned) delete user.exerciseImages[exId];
+          else user.exerciseImages[exId] = cleaned;
           const res = saveDB();
           renderWorkoutExercises();
           const stEl = document.getElementById(`img-status-${exId}`);
-          if (stEl) stEl.textContent = res.ok ? (cleaned ? "URL SAVED. LOADING IMAGE..." : "IMAGE CLEARED.") : res.error;
+          if (stEl) stEl.textContent = res.ok ? (cleaned ? "URL SAVED." : "CLEARED.") : res.error;
         } else if (action === "clear-img") {
           const user = getCurrentUser();
-          if (user && user.exerciseImages) {
-            delete user.exerciseImages[exId];
-            saveDB();
-          }
+          if (user && user.exerciseImages) { delete user.exerciseImages[exId]; saveDB(); }
           renderWorkoutExercises();
         }
       });
@@ -3530,38 +4286,30 @@
         }
       });
 
-      // Delegated Device Image Upload
+      // Delegated File Uploads for Exercises
       document.addEventListener("change", async (e) => {
         const input = e.target;
-        if (!input || input.type !== "file") return;
+        if (!input || input.type !== "file" || !input.dataset || !input.dataset.fileEx) return;
+        const exId = input.dataset.fileEx;
+        const file = input.files && input.files[0];
+        input.value = "";
+        if (!file) return;
 
-        if (input.dataset && input.dataset.fileEx) {
-          const exId = input.dataset.fileEx;
-          const file = input.files && input.files[0];
-          input.value = "";
-          if (!file) return;
-
-          const stEl = document.getElementById(`img-status-${exId}`);
-          if (stEl) stEl.textContent = "COMPRESSING IMAGE FOR LOCAL STORAGE...";
-
-          try {
-            const dataUrl = await compressImageFile(file, 480, 0.72);
-            const user = getCurrentUser();
-            if (!user) return;
-            if (!user.exerciseImages) user.exerciseImages = {};
-            user.exerciseImages[exId] = dataUrl;
-            const res = saveDB();
-            if (!res.ok) {
-              delete user.exerciseImages[exId];
-              if (stEl) stEl.textContent = res.error;
-              return;
-            }
-            openMediaPanels[exId] = true;
-            if (activePage === "workout") renderWorkoutExercises();
-            if (activePage === "data") renderDataPage();
-          } catch (errMsg) {
-            if (stEl) stEl.textContent = `UPLOAD FAILED: ${errMsg}`;
-          }
+        const stEl = document.getElementById(`img-status-${exId}`);
+        if (stEl) stEl.textContent = "COMPRESSING IMAGE...";
+        try {
+          const dataUrl = await compressImageFile(file, 480, 0.72);
+          const user = getCurrentUser();
+          if (!user) return;
+          if (!user.exerciseImages) user.exerciseImages = {};
+          user.exerciseImages[exId] = dataUrl;
+          const res = saveDB();
+          if (!res.ok) { delete user.exerciseImages[exId]; if (stEl) stEl.textContent = res.error; return; }
+          openMediaPanels[exId] = true;
+          if (activePage === "train") renderWorkoutExercises();
+          if (activePage === "data") renderDataPage();
+        } catch (errMsg) {
+          if (stEl) stEl.textContent = `UPLOAD FAILED: ${errMsg}`;
         }
       });
 
@@ -3569,53 +4317,52 @@
         const btn = e.target.closest("button[data-action='clear-img']");
         if (!btn) return;
         const user = getCurrentUser();
-        if (user && user.exerciseImages) {
-          delete user.exerciseImages[btn.dataset.ex];
-          saveDB();
-          renderDataPage();
-        }
+        if (user && user.exerciseImages) { delete user.exerciseImages[btn.dataset.ex]; saveDB(); renderDataPage(); }
       });
 
-      // Biometrics Modal & Page Form
+      // Theme Studio Controls
+      document.getElementById("theme-mode-2").addEventListener("click", () => saveThemeUpdate({ mode: "2-tone" }));
+      document.getElementById("theme-mode-3").addEventListener("click", () => saveThemeUpdate({ mode: "3-tone" }));
+      document.getElementById("pick-bg").addEventListener("input", (e) => saveThemeUpdate({ bg: e.target.value }));
+      document.getElementById("pick-acc1").addEventListener("input", (e) => saveThemeUpdate({ accent1: e.target.value }));
+      document.getElementById("pick-acc2").addEventListener("input", (e) => saveThemeUpdate({ accent2: e.target.value }));
+      document.getElementById("btn-reset-theme").addEventListener("click", () => saveThemeUpdate({ ...DEFAULT_THEME }));
+
+      document.getElementById("preset-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-preset]");
+        if (!btn) return;
+        const p = THEME_PRESETS.find((x) => x.id === btn.dataset.preset);
+        if (p) saveThemeUpdate({ mode: p.mode, bg: p.bg, accent1: p.accent1, accent2: p.accent2 });
+      });
+
+      // Biometrics Forms
       document.getElementById("modal-bio-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        recordBiometrics(
-          document.getElementById("modal-height").value,
-          document.getElementById("modal-weight").value
-        );
+        recordBiometrics(document.getElementById("modal-height").value, document.getElementById("modal-weight").value);
         document.getElementById("biometrics-modal").classList.add("hidden");
       });
 
       document.getElementById("bio-update-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        recordBiometrics(
-          document.getElementById("bio-input-height").value,
-          document.getElementById("bio-input-weight").value
-        );
+        recordBiometrics(document.getElementById("bio-input-height").value, document.getElementById("bio-input-weight").value);
         const msg = document.getElementById("bio-update-msg");
-        msg.textContent = "BIOMETRIC MEASUREMENT RECORDED. 30-DAY TIMER RESET.";
+        msg.textContent = "BIOMETRIC MEASUREMENT SAVED. 30-DAY TIMER RESET.";
         msg.classList.remove("hidden");
         msg.classList.add("inverted");
       });
 
-      // Calendar controls
+      // Calendar Navigation
       document.getElementById("cal-prev").addEventListener("click", () => {
         if (calYear === 2026 && calMonth === 11) return;
         calMonth--;
-        if (calMonth < 0) {
-          calMonth = 11;
-          calYear--;
-        }
+        if (calMonth < 0) { calMonth = 11; calYear--; }
         renderCalendar();
       });
 
       document.getElementById("cal-next").addEventListener("click", () => {
         if (calYear === 2027 && calMonth === 11) return;
         calMonth++;
-        if (calMonth > 11) {
-          calMonth = 0;
-          calYear++;
-        }
+        if (calMonth > 11) { calMonth = 0; calYear++; }
         renderCalendar();
       });
 
@@ -3632,9 +4379,7 @@
         db.siteIconData = cleaned;
         const res = saveDB();
         applySiteIcon();
-        document.getElementById("site-icon-status").textContent = res.ok
-          ? (cleaned ? "SITE ICON URL UPDATED." : "REVERTED TO DEFAULT ICON.")
-          : res.error;
+        document.getElementById("site-icon-status").textContent = res.ok ? (cleaned ? "ICON URL SAVED." : "DEFAULT RESTORED.") : res.error;
       });
 
       document.getElementById("site-icon-file-input").addEventListener("change", async (e) => {
@@ -3642,17 +4387,13 @@
         e.target.value = "";
         if (!file) return;
         const stEl = document.getElementById("site-icon-status");
-        stEl.textContent = "PROCESSING SITE ICON...";
+        stEl.textContent = "PROCESSING ICON...";
         try {
-          const dataUrl = await compressImageFile(file, 512, 0.85);
-          db.siteIconData = dataUrl;
+          db.siteIconData = await compressImageFile(file, 512, 0.85);
           const res = saveDB();
-          if (!res.ok) {
-            stEl.textContent = res.error;
-            return;
-          }
+          if (!res.ok) { stEl.textContent = res.error; return; }
           applySiteIcon();
-          stEl.textContent = "CUSTOM SITE ICON SAVED AND APPLIED.";
+          stEl.textContent = "CUSTOM ICON APPLIED.";
         } catch (err) {
           stEl.textContent = `ICON UPLOAD FAILED: ${err}`;
         }
@@ -3663,7 +4404,7 @@
         document.getElementById("site-icon-url-input").value = "";
         saveDB();
         applySiteIcon();
-        document.getElementById("site-icon-status").textContent = "DEFAULT MONOCHROME ICON RESTORED.";
+        document.getElementById("site-icon-status").textContent = "DEFAULT ICON RESTORED.";
       });
 
       document.getElementById("btn-download-site-icon").addEventListener("click", () => {
@@ -3678,8 +4419,7 @@
 
       // JSON Export / Import
       document.getElementById("btn-export-file").addEventListener("click", () => {
-        const jsonStr = JSON.stringify(db, null, 2);
-        const blob = new Blob([jsonStr], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -3688,19 +4428,19 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showJsonStatus("JSON BACKUP FILE DOWNLOADED.", true);
+        showJsonStatus("JSON BACKUP DOWNLOADED.", true);
       });
 
       document.getElementById("btn-export-copy").addEventListener("click", async () => {
         const jsonStr = JSON.stringify(db);
         try {
           await navigator.clipboard.writeText(jsonStr);
-          showJsonStatus("JSON BACKUP COPIED TO CLIPBOARD.", true);
+          showJsonStatus("JSON COPIED TO CLIPBOARD.", true);
         } catch (e) {
           const area = document.getElementById("import-json-text");
           area.value = jsonStr;
           area.select();
-          showJsonStatus("CLIPBOARD BLOCKED. JSON PLACED IN TEXT BOX FOR MANUAL COPY.", true);
+          showJsonStatus("CLIPBOARD BLOCKED. JSON PLACED IN TEXT BOX.", true);
         }
       });
 
@@ -3710,20 +4450,17 @@
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => importJsonString(ev.target.result);
-        reader.onerror = () => showJsonStatus("FAILED TO READ SELECTED FILE.", true);
+        reader.onerror = () => showJsonStatus("FAILED TO READ FILE.", true);
         reader.readAsText(file);
       });
 
       document.getElementById("btn-import-text").addEventListener("click", () => {
         const raw = document.getElementById("import-json-text").value.trim();
-        if (!raw) {
-          showJsonStatus("PASTE JSON TEXT BEFORE IMPORTING.", true);
-          return;
-        }
+        if (!raw) { showJsonStatus("PASTE JSON TEXT FIRST.", true); return; }
         importJsonString(raw);
       });
 
-      // Maintenance controls
+      // Maintenance
       document.getElementById("btn-clear-active-days").addEventListener("click", () => {
         const btn = document.getElementById("btn-clear-active-days");
         const stEl = document.getElementById("maintenance-status");
@@ -3731,19 +4468,15 @@
           pendingResetActiveDays = true;
           btn.textContent = "CONFIRM RESET ACTIVE DAYS";
           btn.classList.add("btn-primary");
-          stEl.textContent = "CLICK AGAIN TO ZERO THE ACTIVE DAYS COUNTER. LOGS REMAIN INTACT.";
+          stEl.textContent = "TAP AGAIN TO ZERO ACTIVE DAYS COUNTER.";
           return;
         }
         const user = getCurrentUser();
-        if (user) {
-          user.activeDaysList = [];
-          saveDB();
-          updateHeader();
-        }
+        if (user) { user.activeDaysList = []; saveDB(); updateHeader(); }
         pendingResetActiveDays = false;
-        btn.textContent = "RESET ACTIVE DAYS COUNTER";
+        btn.textContent = "RESET ACTIVE DAYS";
         btn.classList.remove("btn-primary");
-        stEl.textContent = "ACTIVE DAYS COUNTER RESET TO 0.";
+        stEl.textContent = "ACTIVE DAYS RESET TO 0.";
       });
 
       document.getElementById("btn-clear-map-cache").addEventListener("click", () => {
@@ -3753,16 +4486,17 @@
           stepRuntime.cachedMapImgEl = null;
           saveDB();
           renderStepUI();
-          document.getElementById("maintenance-status").textContent = "CACHED MAP SNAPSHOT CLEARED.";
+          document.getElementById("maintenance-status").textContent = "MAP CACHE CLEARED.";
         }
       });
     }
 
     /* =====================================================================
-       13. BOOTSTRAP
+       12. BOOTSTRAP
        ===================================================================== */
     function init() {
-      applySiteIcon();
+      renderThemePresets();
+      applyTheme(getActiveTheme());
       bindEvents();
       if (getCurrentUser()) {
         enterApp();
